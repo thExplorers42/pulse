@@ -1,0 +1,159 @@
+- !<AssetImportMetadata/10cbc765-4fd5-471f-92aa-2db35f4ed669>
+  ImportedAssetIds:
+    .hidden/ManikinShorts: !<reference> 53c4f7df-7e03-476e-97bd-bab210b9f79d
+    26ba073d67b9d0dd: !<reference> 78f1af17-620d-457a-8d2b-532ae8ea0d2a
+    3892556d6289dca6: !<reference> 3469d636-1042-437f-8d52-bcbbc3c9251b
+    657c264db4d38ac9: !<reference> b8d2cc25-e80a-4aed-8c82-f2e0c6e4baca
+    88ab437fd121cc69: !<reference> 75c3912a-3e44-4f7e-ad0a-c952ec0ffed7
+    Materials/ManikinShorts: !<reference> f66d57dc-241a-4d4e-a152-466e0f92ccd7
+    Materials/ManikinShorts|ManikinShorts|GraphPassInfo: !<reference> 5508d6ee-b0fb-45fe-bb9d-c7cd3c353d20
+    Materials/ManikinSkin: !<reference> b0e11d70-d6ab-43ac-9577-8d2a2678f0ab
+    Materials/ManikinSkin|ManikinSkin|GraphPassInfo: !<reference> af34cca0-a1a2-4ad3-be12-b1b26ec44e7e
+    Meshes/Manikin: !<reference> 31868fea-6ea5-430a-a5ae-854bc292038c
+    Meshes/Manikin1: !<reference> 2b234271-0cff-4962-8ab9-05aac1bf521e
+    Scene: !<reference> 7f9d73e4-14b4-47b6-a329-42de6f67b38e
+    Textures/manikin_basecolor: !<reference> 499bc9d3-40f6-4189-a25a-d4689a543e0c
+    Textures/manikin_basecolor1: !<reference> 6a8f1a13-3175-473f-a877-58fd78138281
+    bcb18ce735099472: !<reference> 384772c2-4b2a-47b3-b519-ad1fd8f11f7f
+    fc289ff7dfecd45d: !<reference> fc8b51c3-f467-4c50-abe5-4ff7ab6bc7f0
+  ImporterName: GltfImporter
+  PrimaryAsset: !<reference> 7f9d73e4-14b4-47b6-a329-42de6f67b38e
+  PackageType: LegacyPackage
+  LegacyPackagePolicy: CanBeUnpackedTransparent
+  ExtraData:
+    {}
+  AssetDataMap:
+    Scene: !<own> 0d27e29a-6fe3-46ea-90ec-31904ecf56ea
+  DependentFiles:
+    []
+  ImporterSettings: !<GltfImporterSettings>
+    UseLegacyImporter: false
+    WithMaterials: true
+    NamingConvention: ByCategorySanitizeV2
+    PersistentIdGenerationAlgorithm: DescriptorBasedV2
+    AnimationCurveOptimization: true
+    CustomAnimationSamplingRate: 30.000000
+    ImportVertexColor: true
+    ImportTangents: true
+    ImportMorphTargetAnimation: true
+    ConvertMetersToCentimeters: true
+    RegenerateTangents: false
+    OptimizeMesh: true
+  CompressionSettings: !<ComplexCompressionSettings>
+    Presets:
+      None Compression: !<FileCompressionSettings>
+        {}
+      Performance Compression: !<PerformanceCompressionSettings>
+        Level: Medium
+        Mipmap: false
+    ExtensionMappings:
+      mesh: None Compression
+      png: Performance Compression
+    Overrides:
+      {}
+- !<ObjectPrefabAssetData/0d27e29a-6fe3-46ea-90ec-31904ecf56ea>
+  Prototype: !<ObjectOwner/47a17afd-f445-4a69-b047-0797e6d5f0a6>
+    PackagePath: ""
+    objects:
+      - !<own> 78f1af17-620d-457a-72d4-acd51715f2d5
+- !<RenderMeshVisual/3469d636-1042-437f-72ad-43443c36dae4>
+  PrefabRemaps:
+    []
+  Name: Manikin
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> b0e11d70-d6ab-43ac-9577-8d2a2678f0ab
+  Mesh: !<reference> 31868fea-6ea5-430a-a5ae-854bc292038c
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/384772c2-4b2a-47b3-4ae6-52e0270ee080>
+  PrefabRemaps:
+    []
+  Name: Manikin
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> f66d57dc-241a-4d4e-a152-466e0f92ccd7
+  Mesh: !<reference> 2b234271-0cff-4962-8ab9-05aac1bf521e
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/75c3912a-3e44-4f7e-52f5-36ad13f00128>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> b8d2cc25-e80a-4aed-737d-0d1f391b4535
+  Components:
+    []
+- !<SceneObject/78f1af17-620d-457a-72d4-acd51715f2d5>
+  PrefabRemaps:
+    []
+  Name: manikin
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 75c3912a-3e44-4f7e-52f5-36ad13f00128
+  Components:
+    []
+- !<SceneObject/b8d2cc25-e80a-4aed-737d-0d1f391b4535>
+  PrefabRemaps:
+    []
+  Name: Scene
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> fc8b51c3-f467-4c50-541a-b0085494380f
+  Components:
+    []
+- !<SceneObject/fc8b51c3-f467-4c50-541a-b0085494380f>
+  PrefabRemaps:
+    []
+  Name: Manikin
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 3469d636-1042-437f-72ad-43443c36dae4
+    - !<own> 384772c2-4b2a-47b3-4ae6-52e0270ee080

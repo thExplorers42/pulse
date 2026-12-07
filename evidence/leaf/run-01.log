@@ -1,0 +1,21 @@
+[FirstResponseScenario] C1 start, phase = arrive
+[FirstResponseScenario] C1 phase left boot at 0.00 s -> arrive
+[FirstResponseScenario] C1 PASS arrival: stage scale 1.018 at 0.07 s
+[FirstResponseScenario] C2 demo at 8.98 s
+[FirstResponseScenario] C2 ghost alpha 0.32, Ink Circle on
+[FirstResponseScenario] C2 PASS signature: 'Your hands now' at 17.60 s
+[FirstResponseScenario] C5 badge: caption 'Your hands now. Pinch the chest in time with the ring.'
+[FirstResponseScenario] C3 count 8, rate 110/min, measured interval 543 ms
+[FirstResponseScenario] C3 PASS coaching: 'Good rhythm · locked', 7 readout texts checked for depth claims
+[FirstResponseScenario] C4 locked: streak 7, ghostAlpha 0.022 at count 8
+[FirstResponseScenario] C4 slow: count 16, rate 60/min, measured interval 1003 ms
+[FirstResponseScenario] C4 PASS adaptive ghost: returned to 0.55 after slowing
+[FirstResponseScenario] C5 PASS instructor: label, caption and arms ink (seen yes)
+[FirstResponseScenario] pinch scheduler behind by 164 ms (trigger slower than spacing); resyncing
+[FirstResponseScenario] C4 ghost faded again back in band: true; best streak 11, in band 22
+[FirstResponseScenario] C6 case 1 wrong choice explained: 'Not breathing normally: call, then start CPR.'
+[FirstResponseScenario] C6 case 2: 'Responds?  NO' / 'Breathing normally?  YES'
+[FirstResponseScenario] C6 case 3: 'Responds?  YES · talks' / 'Breathing normally?  YES'
+[FirstResponseScenario] C6 PASS triage: first-try 2 / 3
+[FirstResponseScenario] C7 summary: 'Average 101 / min · 76% in 100–120' | 'Best in-band streak  11' | 'Triage  2 / 3 first try'
+[FirstResponseScenario] C7 PASS summary and Try again; scenario total 57.3 s

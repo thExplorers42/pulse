@@ -1,0 +1,13 @@
+{
+ "vo_greet": "Hi, I'm your simulated instructor. Let's practise hands-only CPR on this training manikin.",
+ "vo_watch": "Watch the hands. Heel of one hand on the lower half of the breastbone, the other hand on top.",
+ "vo_yourturn": "Your hands now. Pinch the chest in time with the ring.",
+ "vo_arms": "Keep your arms straight, shoulders over your hands.",
+ "vo_faster": "A little faster. Aim for one hundred to one hundred twenty a minute.",
+ "vo_slower": "Ease off a little. Stay with the ring.",
+ "vo_good": "That's the rhythm. Hold it there.",
+ "vo_triage": "Now a quick drill. Three simulated casualties. Check first, then choose.",
+ "vo_right": "Right call.",
+ "vo_wrong": "Not quite. Read the card and try again.",
+ "vo_finale": "Drill complete. In a real emergency, call your local emergency number. Great work."
+}

@@ -1,0 +1,21 @@
+[FirstResponseScenario] C1 PASS arrival: stage scale 1.016 at 1.02 s
+[FirstResponseScenario] C2 PASS signature: 'Your hands now' at 18.69 s
+[Mgr] [ 23.994s]FAILED: first_response_drill - AssertionError: Rhythm Status starts with Good rhythm: 'Faster' (rate 98, interval 555 ms) Expected: "to be a truthy value 
+[FirstResponseScenario] C1 PASS arrival: stage scale 1.000 at 0.39 s
+[FirstResponseScenario] C2 PASS signature: 'Your hands now' at 18.41 s
+[FirstResponseScenario] C3 PASS coaching: 'Good rhythm · locked', 7 readout texts checked for depth claims
+[FirstResponseScenario] C4 PASS adaptive ghost: returned to 0.55 after slowing
+[FirstResponseScenario] C5 PASS instructor: label, caption and arms ink (seen yes)
+[FirstResponseScenario] C4 ghost faded again back in band: true; best streak 11, in band 22
+[FirstResponseScenario] C6 PASS triage: first-try 2 / 3
+[FirstResponseScenario] C7 PASS summary and Try again; scenario total 62.7 s
+[Mgr] [ 63.371s]PASSED: first_response_drill
+[FirstResponseScenario] C1 PASS arrival: stage scale 1.000 at 0.33 s
+[FirstResponseScenario] C2 PASS signature: 'Your hands now' at 18.37 s
+[FirstResponseScenario] C3 PASS coaching: 'Good rhythm', 7 readout texts checked for depth claims
+[FirstResponseScenario] C4 PASS adaptive ghost: returned to 0.55 after slowing
+[FirstResponseScenario] C5 PASS instructor: label, caption and arms ink (seen yes)
+[FirstResponseScenario] C4 ghost faded again back in band: true; best streak 10, in band 18
+[FirstResponseScenario] C6 PASS triage: first-try 2 / 3
+[FirstResponseScenario] C7 PASS summary and Try again; scenario total 60.6 s
+[Mgr] [ 61.215s]PASSED: first_response_drill

@@ -1,0 +1,8 @@
+# First Response: 3D asset credits
+
+All scripts below were written fresh for this project on 2026-12-07 (techniques such as bevels, baked AO and headless MPFB were learned from Saurabh's earlier Meta VR projects; no code was copied). Tool: Blender 5.2.3 (GPL; outputs are ours), run headless.
+
+- **manikin.glb** (CPR training manikin, torso + head): built from the MakeHuman base mesh and macro targets through MPFB 2.0.18 (MakeHuman Community, http://static.makehumancommunity.org/mpfb.html). MakeHuman base mesh, targets and system assets: CC0 1.0 (https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md, verified 2026-12-07). Neutral average adult, no real person's likeness. No skins/clothes packs used; plastic colours and AO baked by our script. Author: First Response team. Licence of output: CC0-derived, ours. Date 2026-12-07. Script: tools/blender/build_manikin.py (+ tools/blender/fr_common.py).
+- **mat.glb** (padded folding training mat): geometry procedural, ours. Texture: Poly Haven "Leather White" by Rob Tuytel, https://polyhaven.com/a/leather_white (1k diffuse, OpenGL normal, roughness via https://api.polyhaven.com/files/leather_white), licence CC0 (verified on the asset page 2026-12-07); diffuse tinted to #59D2C4 and roughness remapped by our script. Date 2026-12-07. Script: tools/blender/build_mat.py.
+- **aed_trainer.glb** (generic AED trainer case, no brand or logo): fully procedural, ours; colours + AO baked to tools/out/aed_trainer_basecolor.png. Date 2026-12-07. Script: tools/blender/build_aed.py.
+- **Previews** (*-preview.png): tools/blender/preview_glb.py (Eevee).

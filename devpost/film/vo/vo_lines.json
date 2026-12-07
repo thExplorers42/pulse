@@ -1,0 +1,75 @@
+{
+  "model": "gpt-4o-mini-tts",
+  "provider": "Azure AI Foundry (credits-funded), deployment gpt-4o-mini-tts",
+  "voice": "ash",
+  "instructions": "Speak as an ordinary adult quietly remembering, in the first person. Calm and warm, a little self-conscious, at a natural conversational pace with only short pauses. Close to the microphone, not an announcer. No drama.",
+  "format": "WAV PCM s16le, 24 kHz mono; leading/trailing silence trimmed so file length = slot length",
+  "stt_check_model": "gpt-4o-transcribe-diarize",
+  "lines": [
+    {
+      "file": "vo_01.wav",
+      "text": "I did a first-aid course once. Years ago.",
+      "voice": "ash",
+      "model": "gpt-4o-mini-tts",
+      "duration_s": 3.66,
+      "stt_transcript": "I did a first aid course once, years ago."
+    },
+    {
+      "file": "vo_02.wav",
+      "text": "How fast? Where do my hands go? I'd guess.",
+      "voice": "ash",
+      "model": "gpt-4o-mini-tts",
+      "duration_s": 4.4,
+      "stt_transcript": "How fast -where do my hands go?\" I'd guess."
+    },
+    {
+      "file": "vo_03.wav",
+      "text": "Videos show someone else's hands. Mine would be busy.",
+      "voice": "ash",
+      "model": "gpt-4o-mini-tts",
+      "duration_s": 4.85,
+      "stt_transcript": "Videos show someone else's hands; mine would be busy."
+    },
+    {
+      "file": "vo_04.wav",
+      "text": "They show me once.",
+      "voice": "ash",
+      "model": "gpt-4o-mini-tts",
+      "duration_s": 2.34,
+      "stt_transcript": "They show me once."
+    },
+    {
+      "file": "vo_05.wav",
+      "text": "When I drift, they come back.",
+      "voice": "ash",
+      "model": "gpt-4o-mini-tts",
+      "duration_s": 3.08,
+      "stt_transcript": "When I drift, they come back."
+    },
+    {
+      "file": "vo_06.wav",
+      "text": "Then the part I'd actually freeze on. What do I do first?",
+      "voice": "ash",
+      "model": "gpt-4o-mini-tts",
+      "duration_s": 4.8,
+      "stt_transcript": "Then the part I'd actually freeze on-what do I do first?"
+    },
+    {
+      "file": "vo_07.wav",
+      "text": "The hands showed me once. Then they let go.",
+      "voice": "ash",
+      "model": "gpt-4o-mini-tts",
+      "duration_s": 3.28,
+      "stt_transcript": "The hands showed me once-then they let go."
+    },
+    {
+      "file": "vo_08.wav",
+      "text": "Next time, I'd know where my hands go.",
+      "voice": "ash",
+      "model": "gpt-4o-mini-tts",
+      "duration_s": 3.02,
+      "stt_transcript": "Next time I'd know where my hands go."
+    }
+  ],
+  "total_duration_s": 29.43
+}

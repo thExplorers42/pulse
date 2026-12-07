@@ -1,0 +1,37 @@
+{
+  "node": "Manikin",
+  "units": "metres, glTF +Y up",
+  "origin": "floor plane directly beneath the compression point (lower half of sternum, midline)",
+  "chest_surface_height_at_origin_m": 0.2326,
+  "bbox_min_m": [
+    -0.4647,
+    0.0009,
+    -0.2177
+  ],
+  "bbox_max_m": [
+    0.394,
+    0.2552,
+    0.2177
+  ],
+  "length_head_to_hips_m": 0.8587,
+  "shoulder_width_m": 0.4355,
+  "triangles": 32536,
+  "head_direction": "-X",
+  "face_direction": "+Y (supine)",
+  "materials": [
+    "ManikinSkin #E9CDB0 r0.65 m0 (matte vinyl)",
+    "ManikinShorts #7EC8F0 r0.72 m0"
+  ],
+  "morph_targets": {
+    "Compress": {
+      "max_displacement_m": 0.018,
+      "direction": "-Y",
+      "centre": "origin XZ",
+      "falloff_radius_m": [
+        0.095,
+        0.085
+      ]
+    }
+  },
+  "source": "MPFB 2 / MakeHuman CC0 base mesh, macro gender 0.6 age 0.5 muscle 0.5 weight 0.5"
+}

@@ -1,0 +1,90 @@
+- !<AssetImportMetadata/d08b2d50-c5cb-4a99-b9f7-55cbe8ac1e43>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 4685f65d-81f8-401b-9e9e-98335443d192
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 4685f65d-81f8-401b-9e9e-98335443d192
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 1dbdf3fb-35a4-42a6-909f-9c6ac0ead563
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/1dbdf3fb-35a4-42a6-909f-9c6ac0ead563>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: e3e77e52-c1e9-4899-93f8-40e1228b55a5
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    aed: false
+    assumedEyeHeight: false
+    chestHeight: false
+    font: false
+    guideMaterial: false
+    iconMaterial: false
+    instructorIcon: false
+    leftHandMesh: false
+    leftHandRig: false
+    rightHandMesh: false
+    rightHandRig: false
+    sounds: false
+    stage: false
+    stageDistance: false
+    useGroundSearch: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - stage: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      aed: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      guideMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      font: !<reference.Font> 00000000-0000-0000-0000-000000000000
+      instructorIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      iconMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      rightHandRig: !<reference.ObjectPrefab> 00000000-0000-0000-0000-000000000000
+      rightHandMesh: !<reference.ObjectPrefab> 00000000-0000-0000-0000-000000000000
+      leftHandRig: !<reference.ObjectPrefab> 00000000-0000-0000-0000-000000000000
+      leftHandMesh: !<reference.ObjectPrefab> 00000000-0000-0000-0000-000000000000
+      sounds: !<reference.AudioTrackAsset[]>
+        []
+      chestHeight: !<float> 22.000000
+      stageDistance: !<float> 85.000000
+      assumedEyeHeight: !<float> 150.000000
+      useGroundSearch: true
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject stage
+    - // @input SceneObject aed
+    - // @input Asset.Material guideMaterial
+    - // @input Asset.Font font
+    - // @input Asset.Texture instructorIcon
+    - // @input Asset.Material iconMaterial
+    - // @input Asset.ObjectPrefab rightHandRig
+    - // @input Asset.ObjectPrefab rightHandMesh
+    - // @input Asset.ObjectPrefab leftHandRig
+    - // @input Asset.ObjectPrefab leftHandMesh
+    - "// @input Asset.AudioTrackAsset[] sounds = {}"
+    - // @input float chestHeight = 22
+    - // @input float stageDistance = 85
+    - // @input float assumedEyeHeight = 150
+    - // @input bool useGroundSearch = true

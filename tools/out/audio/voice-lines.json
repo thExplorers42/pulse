@@ -1,0 +1,46 @@
+{
+  "vo_greet.wav": {
+    "text": "Hi, I'm your simulated instructor. Let's practise hands-only CPR on this training manikin.",
+    "duration_s": 7.444
+  },
+  "vo_watch.wav": {
+    "text": "Watch the hands. Heel of one hand on the lower half of the breastbone, the other hand on top.",
+    "duration_s": 6.314
+  },
+  "vo_yourturn.wav": {
+    "text": "Your hands now. Pinch the chest in time with the ring.",
+    "duration_s": 4.191
+  },
+  "vo_arms.wav": {
+    "text": "Keep your arms straight, shoulders over your hands.",
+    "duration_s": 4.159
+  },
+  "vo_faster.wav": {
+    "text": "A little faster. Aim for one hundred to one hundred twenty a minute.",
+    "duration_s": 4.783
+  },
+  "vo_slower.wav": {
+    "text": "Ease off a little. Stay with the ring.",
+    "duration_s": 2.796
+  },
+  "vo_good.wav": {
+    "text": "That's the rhythm. Hold it there.",
+    "duration_s": 2.966
+  },
+  "vo_triage.wav": {
+    "text": "Now a quick drill. Three simulated casualties. Check first, then choose.",
+    "duration_s": 6.402
+  },
+  "vo_right.wav": {
+    "text": "Right call.",
+    "duration_s": 1.05
+  },
+  "vo_wrong.wav": {
+    "text": "Not quite. Read the card and try again.",
+    "duration_s": 4.112
+  },
+  "vo_finale.wav": {
+    "text": "Drill complete. In a real emergency, call your local emergency number. Great work.",
+    "duration_s": 6.459
+  }
+}
