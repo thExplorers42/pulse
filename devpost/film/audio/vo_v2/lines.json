@@ -1,0 +1,78 @@
+{
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "model": "eleven_v3",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "lines": {
+  "c01": {
+   "text": "A man at the next table collapses. Someone calls for help.",
+   "dur": 3.785,
+   "loud_before": -18.2
+  },
+  "c02": {
+   "text": "Until it arrives, the first two minutes are yours.",
+   "dur": 3.075,
+   "loud_before": -18.8
+  },
+  "c03": {
+   "text": "Maybe you took a course once. Years ago. Do you remember how fast? Or where your hands go?",
+   "dur": 7.36,
+   "loud_before": -18.6
+  },
+  "c04": {
+   "text": "Here, the hands come to you.",
+   "dur": 2.495,
+   "loud_before": -19.3
+  },
+  "c05": {
+   "text": "They show you once.",
+   "dur": 1.68,
+   "loud_before": -19.4
+  },
+  "c06": {
+   "text": "Drift, and they come back.",
+   "dur": 1.795,
+   "loud_before": -18.7
+  },
+  "c07": {
+   "text": "The hands showed you once. Then they let go.",
+   "dur": 3.2,
+   "loud_before": -18.4
+  },
+  "c08": {
+   "text": "Practise the first two minutes here. So your hands already know them.",
+   "dur": 4.445,
+   "loud_before": -18.7
+  },
+  "c09": {
+   "text": "Two minutes. Now they're yours.",
+   "dur": 2.365,
+   "loud_before": -19.2
+  },
+  "c10": {
+   "text": "Pulse began as a plan-lens design brief.",
+   "dur": 2.835,
+   "loud_before": -18.7
+  },
+  "c11": {
+   "text": "CLAD built it through the Lens Studio M C P.",
+   "dur": 3.835,
+   "loud_before": -19.0
+  },
+  "c12": {
+   "text": "The hands and the manikin came from Blender. And LEAF tests the whole drill, start to finish.",
+   "dur": 6.43,
+   "loud_before": -18.9
+  },
+  "c13": {
+   "text": "Pulse. Your hands, guided.",
+   "dur": 3.195,
+   "loud_before": -19.6
+  }
+ }
+}

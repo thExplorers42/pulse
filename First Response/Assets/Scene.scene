@@ -7,8 +7,8 @@
     - !<own> f5d74682-203a-4970-81ea-9fa7b88c96bb
     - !<own> f04a8052-a6a6-4811-a71b-e8520c54f7e2
     - !<own> a8d0acf7-ba8b-49d0-8aca-3f9e4f8f41cc
-    - !<own> 1d94fe4f-986b-4d55-b64c-3b5ea6595a34
     - !<own> 3e11e349-e99c-4acc-82b8-da456fbf1c40
+    - !<own> 17b6a97c-0704-486c-a5fa-2f6a528f2b7e
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
       - id: 1
@@ -241,22 +241,6 @@
     []
   Components:
     []
-- !<ScriptComponent/07cb3df4-7014-46d2-bec1-aac9a6ec2f99>
-  PrefabRemaps:
-    []
-  Name: MessagingBridge
-  Enabled: true
-  ScriptAsset: !<reference> 9aa407db-2872-4afc-a162-cf7faf2a0f29
-  ScriptInputsDefault:
-    {}
-  ScriptTypesDefault:
-    {}
-  ScriptInputs:
-    "":
-      {}
-  ScriptTypes:
-    "":
-      {}
 - !<ScriptComponent/0847d2bb-a13f-4c4a-a404-169f67308f6f>
   PrefabRemaps:
     []
@@ -453,6 +437,21 @@
     - !<own> a6af4948-9adc-4052-ae22-db902dd2764e
   Components:
     []
+- !<SceneObject/17b6a97c-0704-486c-a5fa-2f6a528f2b7e>
+  PrefabRemaps:
+    []
+  Name: LEAF Plugin Bridge
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> adc84151-ecac-4e02-a945-b4068cc6684b
 - !<SceneObject/181c239f-175e-4912-94fc-d37a2599b2d6>
   PrefabRemaps:
     []
@@ -468,21 +467,6 @@
     []
   Components:
     []
-- !<SceneObject/1d94fe4f-986b-4d55-b64c-3b5ea6595a34>
-  PrefabRemaps:
-    []
-  Name: LEAF Plugin Bridge
-  Enabled: true
-  Layers: 1
-  LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
-    HasSegmentScaleCompensation: false
-  Children:
-    []
-  Components:
-    - !<own> 07cb3df4-7014-46d2-bec1-aac9a6ec2f99
 - !<SceneObject/1d98e3f6-c2d9-4681-a1e0-da18eb4e0deb>
   PrefabRemaps:
     []
@@ -755,6 +739,8 @@
       rightHandMesh: !<reference.ObjectPrefab> a94c1f68-3e07-4d2b-92e5-7c58b1a6d403
       leftHandRig: !<reference.ObjectPrefab> 3c1a9d5e-7b42-4f18-9a6d-215e8c0f4b71
       leftHandMesh: !<reference.ObjectPrefab> 5e7d3a91-c264-48b5-a1f9-84b26d0c3e17
+      ghostHandsPrefab: !<reference.ObjectPrefab> bb559009-fa29-44c0-a646-599b2104f3f3
+      manikin: !<reference.SceneObject> 27e8c143-84f8-4cc9-8a60-40bc32d30540
       sounds: !<reference.AudioTrackAsset[]>
         - !<reference> 2ab90f51-ccfa-45f0-84a2-b4d8f7d894f8
         - !<reference> af41a015-1d22-43e6-b626-2d6f43d6e9b5
@@ -1082,7 +1068,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: -78.000000, y: 0.000000, z: -26.000000}
+    Position: {x: 52.000000, y: 0.000000, z: -34.000000}
     Rotation: {x: 0.000000, y: 30.000000, z: 0.000000}
     Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
     HasSegmentScaleCompensation: false
@@ -1255,7 +1241,7 @@
   BlendShapesEnabled: true
   BlendNormals: false
   BlendShapes:
-    {}
+    Compress: 0.000000
 - !<SceneObject/6a7a67db-5675-49bb-8f31-ba0588e3cffc>
   PrefabRemaps:
     []
@@ -1414,7 +1400,7 @@
   BlendShapesEnabled: true
   BlendNormals: false
   BlendShapes:
-    {}
+    Compress: 0.000000
 - !<SceneObject/74d13517-1dbf-42e6-b536-27afc4909c65>
   PrefabRemaps:
     []
@@ -1774,7 +1760,7 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Materials:
-    - !<reference> 21eb68a0-9b5a-4d54-8e5e-d7c5cc95a411
+    - !<reference> e0d15de2-be68-4753-9427-a6a1f75c922d
   Mesh: !<reference> 4a456bef-3a6f-4c7f-8b0c-d0f614d644f5
   Skin: !<reference> 00000000-0000-0000-0000-000000000000
   BlendShapesEnabled: true
@@ -2027,6 +2013,22 @@
     - !<own> f6687ab7-52ac-408d-a892-8a9559125450
   Components:
     []
+- !<ScriptComponent/adc84151-ecac-4e02-a945-b4068cc6684b>
+  PrefabRemaps:
+    []
+  Name: MessagingBridge
+  Enabled: true
+  ScriptAsset: !<reference> 9aa407db-2872-4afc-a162-cf7faf2a0f29
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/b22d97e6-4c06-4135-af29-d26adb2b9d86>
   PrefabRemaps:
     []

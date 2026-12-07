@@ -1,0 +1,149 @@
+1/4 overlays (re-read the live v2 Blender renders, brief, MCP log, LEAF log)
+timers ok
+montage ok 3 0
+cards ok
+2/4 bundle
+3/4 burst (D16, TTL 45 min)
+[burst 03:06:50] job burst-1208-030649-4e5d: Standard_D16as_v5 (16 vCPU) in centralindia, Spot ~$0.082051/h (₹6.97/h), TTL 45m
+[burst 03:07:01] creating VM...
+[burst 03:08:09] VM up at 20.219.11.9 (80s). Waiting for setup...
+[burst 03:08:43] ready after 114s
+[burst 03:08:43] uploading /Users/saurabh/.t3/worktrees/ar-with-specs/specs-first-response-70714d28810cd4e5/devpost/film/render/_bundle (102M)
+[burst 03:08:46] uploading /Users/saurabh/.t3/worktrees/ar-with-specs/specs-first-response-70714d28810cd4e5/evidence/recording/raw.mp4 ( 80M)
+[burst 03:08:49] running: cd $IN/_bundle/film/render && uv run -q --with numpy python film.py measure $IN/raw.mp4 --out $OUT/events.json    && { [ -f events.override.json ] && cp events.override.json $OUT/ || true; }    && uv run -q --with numpy python film.py render $IN/raw.mp4 $OUT --events $OUT/events.json     && rm -rf $OUT/_work
+arrive     sfx_arrive   take    0.371 s  score 0.99  ok
+greet      vo_greet     take    9.147 s  score 1.00  ok
+watch1     vo_watch     take   13.766 s  score 0.97  ok
+yourturn1  vo_yourturn  take   22.374 s  score 0.99  ok
+good1      vo_good      take   29.691 s  score 0.81  ok
+arms       vo_arms      take   32.978 s  score 0.83  ok
+faster     vo_faster    take   40.541 s  score 0.92  ok
+triage1    vo_triage    take   46.267 s  score 0.99  ok
+wrong      vo_wrong     take   53.446 s  score 0.93  ok
+finale     vo_finale    take   80.454 s  score 0.81  ok
+watch2     vo_watch     take   92.912 s  score 0.96  ok
+yourturn2  vo_yourturn  take  101.499 s  score 0.94  ok
+good2      vo_good      take  106.587 s  score 0.82  ok
+triage2    vo_triage    take  122.086 s  score 0.99  ok
+tick1      sfx_tick     L   14.515   score 0.98
+tick2      sfx_tick     L   93.576   score 0.97
+wrote /work/out/events.json
+film 163.0 s (2:43.0) · timer 2:00 at F 6.0 → 0:00 at F 126.0 · events measured
+F 0.0–13.0 hook (black → held L0 frame) · F 13.0–127.5 take L 0–114.50 uncut · F 144.5–159.0 montage · F 159.0–163.0 card
+  c01  F    0.60–   5.85   (L  -12.40)
+  c02  F    6.85–  17.03   (L   -6.15)
+  c03  F   17.38–  23.37   (L    4.38)
+  c04  F   23.52–  26.14   (L   10.52)
+  c05  F   32.91–  34.57   (L   19.91)
+  c06  F   50.07–  52.50   (L   37.07)
+  c15  F   55.16–  58.60   (L   42.16)
+  c16  F   70.49–  74.09   (L   57.49)
+  c07  F   99.94– 103.09   (L   86.94)
+  c08  F  106.34– 111.07   (L   93.34)
+  c17  F  111.47– 116.43   (L   98.47)
+  c09  F  123.30– 125.75   (L  110.30)
+  c14  F  129.50– 140.28   (L  116.50)
+  c10  F  144.90– 146.60   (L  131.90)
+  c11  F  148.30– 151.51   (L  135.30)
+  c12  F  152.30– 158.73   (L  139.30)
+  c13  F  159.50– 161.97   (L  146.50)
+  duck Lens ×0.12  F   21.73–  26.34
+  duck Lens ×0.63  F   32.81–  34.67
+  duck Lens ×0.63  F   49.97–  52.60
+  duck Lens ×0.63  F   99.84– 103.19
+  duck Lens ×0.12  F  106.19– 111.17
+  duck Lens ×0.45  F  123.14– 126.00
+  duck Lens ×0.63  F   55.06–  58.70
+  duck Lens ×0.50  F   70.39–  74.19
+  duck Lens ×0.30  F  111.37– 116.53
+  music pulse_110_kick  F   35.15–  94.58 gains [(35.151363636363634, 0.22), (57.897, 0.13)]
+  music pulse_110_full  F   35.15–  59.40 gains [(35.151363636363634, 0.0), (42.321, 0.24)]
+  music pulse_110_kick  F  114.21– 126.80 gains [(114.21236363636363, 0.2)]
+  music pulse_110_full  F  114.21– 126.80 gains [(114.21236363636363, 0.0), (119.216, 0.26)]
+  music pulse_110_kick  F  127.50– 145.00 gains [(127.5, 0.1)]
+  music pulse_110_full  F  144.50– 163.00 gains [(144.5, 0.16)]
+  sfx heartbeat_fast  F    0.00
+  sfx hit_low         F   12.85
+  sfx heartbeat_calm  F   94.08
+  sfx resolve         F  126.00
+  sfx heartbeat_calm  F  158.50
++ ffmpeg -y -hide_banner -loglevel warning -i /work/in/raw.mp4 -framerate 1 -i /work/out/_work/tbig/%04d.png -framerate 1 -i /work/out/_work/tcor/%04d.png -loop 1 -framerate 30 -t 3.5 -i /work/in/_bundle/film/render/overlays/montage/m1_brief.png -loop 1 -framerate 30 -t 4.0 -i /work/in/_bundle/film/re
+[aist#15:0/pcm_f32le @ 0x63f66c383380] Guessed Channel Layout: mono
+[aist#16:0/pcm_f32le @ 0x63f66c4eaa80] Guessed Channel Layout: mono
+[aist#17:0/pcm_f32le @ 0x63f66c3b65c0] Guessed Channel Layout: mono
+[aist#18:0/pcm_f32le @ 0x63f6700dcd80] Guessed Channel Layout: mono
+[aist#19:0/pcm_f32le @ 0x63f67011ee80] Guessed Channel Layout: mono
+[aist#20:0/pcm_f32le @ 0x63f670160c40] Guessed Channel Layout: mono
+[aist#21:0/pcm_f32le @ 0x63f6701a1c40] Guessed Channel Layout: mono
+[aist#22:0/pcm_f32le @ 0x63f6701f3000] Guessed Channel Layout: mono
+[aist#23:0/pcm_f32le @ 0x63f6706a03c0] Guessed Channel Layout: mono
+[aist#24:0/pcm_f32le @ 0x63f6706e15c0] Guessed Channel Layout: mono
+[aist#25:0/pcm_f32le @ 0x63f670722600] Guessed Channel Layout: mono
+[aist#26:0/pcm_f32le @ 0x63f6707635c0] Guessed Channel Layout: mono
+[aist#27:0/pcm_f32le @ 0x63f6707a4600] Guessed Channel Layout: mono
+[aist#28:0/pcm_f32le @ 0x63f6707e5700] Guessed Channel Layout: mono
+[aist#29:0/pcm_f32le @ 0x63f670826840] Guessed Channel Layout: mono
+[aist#30:0/pcm_f32le @ 0x63f6708679c0] Guessed Channel Layout: mono
+[aist#31:0/pcm_f32le @ 0x63f6708a8900] Guessed Channel Layout: mono
+[aist#32:0/pcm_s16le @ 0x63f6708eacc0] Guessed Channel Layout: stereo
+[aist#33:0/pcm_s16le @ 0x63f67092c6c0] Guessed Channel Layout: stereo
+[aist#34:0/pcm_s16le @ 0x63f6709a1640] Guessed Channel Layout: stereo
+[aist#35:0/pcm_s16le @ 0x63f6709afc00] Guessed Channel Layout: stereo
+[aist#36:0/pcm_s16le @ 0x63f670a24b00] Guessed Channel Layout: stereo
+[aist#37:0/pcm_s16le @ 0x63f670a33340] Guessed Channel Layout: stereo
+[aist#38:0/pcm_s16le @ 0x63f670aa82c0] Guessed Channel Layout: stereo
+[aist#39:0/pcm_s16le @ 0x63f670ab6b40] Guessed Channel Layout: stereo
+[aist#40:0/pcm_s16le @ 0x63f670af85c0] Guessed Channel Layout: stereo
+[aist#41:0/pcm_s16le @ 0x63f670b3a140] Guessed Channel Layout: stereo
+[aist#42:0/pcm_s16le @ 0x63f670b7c080] Guessed Channel Layout: stereo
+[in#1/image2 @ 0x63f66c30d080] Thread message queue blocking; consider raising the thread_queue_size option (current value: 8)
+[in#2/image2 @ 0x63f66c367a80] Thread message queue blocking; consider raising the thread_queue_size option (current value: 8)
+[swscaler @ 0x63f673442200] deprecated pixel format used, make sure you did set range correctly
+[swscaler @ 0x63f674177fc0] deprecated pixel format used, make sure you did set range correctly
+[Parsed_volume_126 @ 0x63f672f6a900] Invalid value NaN for volume, setting to 0
+[swscaler @ 0x63f673bfd780] deprecated pixel format used, make sure you did set range correctly
+    Last message repeated 2 times
+[swscaler @ 0x63f6749d7580] deprecated pixel format used, make sure you did set range correctly
+    Last message repeated 2 times
++ ffmpeg -y -hide_banner -loglevel warning -i /work/out/final.mp4 -i /work/out/_work/lens_stem.wav -i /work/in/_bundle/film/render/../audio/vo/c01.wav -i /work/in/_bundle/film/render/../audio/vo/c02.wav -i /work/in/_bundle/film/render/../audio/vo/c03.wav -i /work/in/_bundle/film/render/../audio/vo/c04
+[aist#1:0/pcm_s16le @ 0x5f44b892ea80] Guessed Channel Layout: stereo
+[aist#2:0/pcm_f32le @ 0x5f44b8945980] Guessed Channel Layout: mono
+[aist#3:0/pcm_f32le @ 0x5f44b8acc740] Guessed Channel Layout: mono
+[aist#4:0/pcm_f32le @ 0x5f44b8b0e4c0] Guessed Channel Layout: mono
+[aist#5:0/pcm_f32le @ 0x5f44b8b504c0] Guessed Channel Layout: mono
+[aist#6:0/pcm_f32le @ 0x5f44b8c554c0] Guessed Channel Layout: mono
+[aist#7:0/pcm_f32le @ 0x5f44b8c96a40] Guessed Channel Layout: mono
+[aist#8:0/pcm_f32le @ 0x5f44b8cd7a40] Guessed Channel Layout: mono
+[aist#9:0/pcm_f32le @ 0x5f44b8d18b40] Guessed Channel Layout: mono
+[aist#10:0/pcm_f32le @ 0x5f44b8d59d40] Guessed Channel Layout: mono
+[aist#11:0/pcm_f32le @ 0x5f44b8d9ae80] Guessed Channel Layout: mono
+[aist#12:0/pcm_f32le @ 0x5f44b8ddc000] Guessed Channel Layout: mono
+[aist#13:0/pcm_f32le @ 0x5f44b8e1d240] Guessed Channel Layout: mono
+[aist#14:0/pcm_f32le @ 0x5f44b8e5e2c0] Guessed Channel Layout: mono
+[aist#15:0/pcm_f32le @ 0x5f44b8e9f480] Guessed Channel Layout: mono
+[aist#16:0/pcm_f32le @ 0x5f44b8ee06c0] Guessed Channel Layout: mono
+[aist#17:0/pcm_f32le @ 0x5f44b8f217c0] Guessed Channel Layout: mono
+[aist#18:0/pcm_f32le @ 0x5f44b8f62700] Guessed Channel Layout: mono
+wrote /work/out/final.srt
++ ffmpeg -y -hide_banner -loglevel warning -ss 17.266 -i /work/in/raw.mp4 -i /work/in/_bundle/film/render/overlays/thumb_text.png -filter_complex [0:v]crop=1452:817:452:200,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1[b];[1:v]scale=1920:1080[t];[b][t]overlay=0:0,split=2
+[image2 @ 0x5745b1f06e00] The specified filename '/work/out/thumbnail_1080.png' does not contain an image sequence pattern or a pattern is invalid.
+[image2 @ 0x5745b1f06e00] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
+[image2 @ 0x5745b1f0b9c0] The specified filename '/work/out/thumbnail.png' does not contain an image sequence pattern or a pattern is invalid.
+[image2 @ 0x5745b1f0b9c0] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
+done: /work/out/final.mp4 163.00 s
+[burst 03:11:31] downloading results to /Users/saurabh/.t3/worktrees/ar-with-specs/specs-first-response-70714d28810cd4e5/devpost/film/render/_out
+[burst] results: /Users/saurabh/.t3/worktrees/ar-with-specs/specs-first-response-70714d28810cd4e5/devpost/film/render/_out (289M)
+[burst 03:11:42] deleting resource group burst-1208-030649-4e5d
+[burst 03:11:43] done in 5 min. Estimated VM cost $0.0068 (₹0.58) plus a few paise for disk and IP. Exit code 0. Log: /Users/saurabh/.config/azure-burst/jobs/burst-1208-030649-4e5d.log
+4/4 results
+total 592056
+drwxr-xr-x@  9 saurabh  staff        288 Dec  8 03:11 .
+drwxr-xr-x@ 19 saurabh  staff        608 Dec  8 03:11 ..
+-rw-rw-r--@  1 saurabh  staff        320 Dec  8 03:08 events.json
+-rw-rw-r--@  1 saurabh  staff  141615072 Dec  8 03:11 final.mp4
+-rw-rw-r--@  1 saurabh  staff       1614 Dec  8 03:11 final.srt
+-rw-rw-r--@  1 saurabh  staff       2838 Dec  8 03:11 final_plan.json
+-rw-rw-r--@  1 saurabh  staff  140683302 Dec  8 03:11 final_voice_only.mp4
+-rw-rw-r--@  1 saurabh  staff     412319 Dec  8 03:11 thumbnail.png
+-rw-rw-r--@  1 saurabh  staff     679800 Dec  8 03:11 thumbnail_1080.png
+Argument '/Users/saurabh/.t3/worktrees/ar-with-specs/specs-first-response-70714d28810cd4e5/devpost/film/render/_out/final_voice_only.mp4' provided as input filename, but '/Users/saurabh/.t3/worktrees/ar-with-specs/specs-first-response-70714d28810cd4e5/devpost/film/render/_out/final.mp4' was already specified.

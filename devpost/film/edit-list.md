@@ -1,197 +1,134 @@
-# First Response: edit list (film v1, about 1:28)
+# Pulse: edit list (countdown cut v2, 2:21)
 
-**Source:** one continuous **window-only** capture of Lens Studio's Interactive Preview (about 1920×1100, 30 fps) with Lens audio, called `take.mov` below.
+Previous edit (88 s, cut triage): [edit-list.v1.md](edit-list.v1.md). Story: [story-brief.md](story-brief.md). Lines: [voiceover.md](voiceover.md).
 
-**Times:** *L* is Lens time, in seconds after Lens start. In the take, **source = L + OFF**, where OFF is the take's own lead-in. To measure OFF, find the first frame where the mat starts to grow, which is also the onset of the `sfx_arrive` chime.
+## 0. Operator script for the take (read this before recording)
 
-**Estimated times:** every L time after 18.4 s depends on the operator following the pinch-and-click script below. Re-read each cut point from the take's frames and waveform before rendering, and keep the segment *events* the same even if the seconds move.
+**What it is:** one continuous **window-only** capture of Lens Studio Interactive Preview, about 1920×1100 at 30 fps, **with the Lens audio**. Save it to `evidence/recording/raw.mov` (or `raw.mp4`). Take the `record` slot first. Allow about 2:00 of recording.
 
-**Policy:**
-- **No speed changes anywhere.** Every segment plays at 1.0×. Because nothing is sped up, no speed label is needed. If a speed change is ever added, it must carry a declared on-screen label and be listed in AUDIT.md.
-- The film has three kinds of edit: an opening on black, two short **cuts** inside triage cases 2–3 (jump cuts on the same camera, which remove time and don't speed it up), and audio ducking.
-- **No LEAF beat.** The story brief keeps the tech out of the story, so the LEAF run goes in the written description, not the film.
+**Why the audio matters:** the render finds every cut point by matching the Lens's own sound clips in the take: `sfx_arrive`, `vo_watch`, `vo_yourturn`, `vo_good`, `vo_arms`, `vo_faster`, `vo_triage`, `vo_finale` and the metronome tick. So the Lens audio must be in the file. If it can't be captured, write the times by hand in `devpost/film/render/events.override.json` (§4).
 
-## 1. Take requirements: operator script for the continuous take
+**Set-up:**
+- Camera kneeling at the manikin's right side, looking down at the chest. The ring, the readout, the instructor badge and the mat's safety line must all be in frame.
+- Preview scene: Evening Outdoor.
+- Hide the cursor in the capture if the recorder allows it. Otherwise park it away from the chest between clicks.
+- No LEAF banner and no log overlay on the Preview.
 
-Set the camera kneeling at the manikin's right side, looking down at the chest. The ring, the readout, the instructor badge and the safety line on the mat must all be in frame. Lens audio on. Start the capture, then reset or start the Lens.
+**Timings:** times are seconds after Lens start (*L*). Pinch = click the chest. Pace: **110/min = one click on every ring tick, about every 0.55 s.**
 
-| L (approx.) | Do | Why |
+| L (about) | Do | What happens / why |
 |---|---|---|
-| 0 → 21.0 | Hands off. Let arrival, title, greeting, ghost demo and "Your hands now" play. | Real-time choreography (demo at 9.6, handover at about 18.2–18.4) |
-| 21.0 | **Pinch 1.** Then pinch on every ring pulse, one about every **0.55 s** (110/min), through **pinch 17**. | Locks gold at pinch 6 ("That's the rhythm"); arms guide at pinch 12 |
-| ≈30.5 | From **pinch 18**, slow to one about every **0.75 s** (80/min). **Keep slow until you hear "A little faster"** (about pinch 23, L ≈34.3). | The Lens only speaks again 7 s after the arms line, so leaving the drift early loses `vo_faster` |
-| after the voice | Pinch slightly quick, about every **0.52 s** (115/min), to **30**. Don't go faster than 0.5 s, or it reads "Slower". | Back in band by about the 3rd quick pinch; the ghost fades |
-| ≈40.1 | Triage card appears. **Wait** for the narrator's slot (do nothing until L ≈45.5). | Room for VO 06 |
-| 45.5 | Case 1: **Tap & shout** | Ring pulse, "Responds? NO" |
-| 47.0 | **Check breathing** | Scan, then "Breathing normally? NO" at 49.0 |
-| 50.5 | Choose **Recovery position** (wrong) | Card shakes; coral explanation in place; "Not quite…" |
-| 55.0 | Choose **Call · start CPR** | "Right call"; case 2 loads at about 58.2 |
-| 59.2 / 60.2 / 63.0 | Case 2: Tap & shout / Check breathing / **Call · recovery position** | Case 3 loads at about 66.2 |
-| 67.2 / 68.2 / 71.0 | Case 3: Tap & shout / Check breathing / **Stay · reassure · ask** | Summary at about 74.2 |
-| 85.0 | Pinch **Try again** | Ghost hands descend again |
-| 92 | Stop capture | |
+| −2 → 0 | Start the capture. Wait 2 s, then start or reset the Lens. | The first frame of the stage growing is the empty plaza. The film holds that frame for 10 s under the hook. |
+| 0 → 23 | **Hands off.** Don't click; a click skips the choreography. | Arrival, title, greeting, **ghost demo** (about 10–16.5), "Your hands now" (about 18.6, line ends about 22.8) |
+| 23.0 | **Round 1, pinch 1**, then one per tick through **pinch 17** (about L 31.7) | Gold lock at pinch 6 ("That's the rhythm"). Arms ink and line at pinch 12. |
+| ≈32.5 | From **pinch 18**, slow to **one per 0.8 s (75/min)**. **Stay slow until you hear "A little faster"** (about pinch 22–23, L 36–37). | Amber "Faster" and the ghost returns: that's the drift beat. The Lens only speaks 7 s after its previous line, so speeding up early loses the line. |
+| after the line | **One per 0.52 s (115/min) up to 30.** Never faster than 0.5 s, or it reads "Slower". | Back in band at about the 3rd quick pinch. Gold re-locks after 3 in-band pinches. "30 compressions done" at about L 40.5. |
+| ≈45 | **Triage case 1:** Tap & shout · Check breathing (wait 2 s for the result) · **Recovery position (wrong)** · wait for "Not quite…" (4 s) · **Call · start CPR** | A wrong choice explained in place, then the right call |
+| ≈58 | **Case 2:** Tap & shout · Check breathing · **Call · recovery position** | |
+| ≈65 | **Case 3:** Tap & shout · Check breathing · **Stay · reassure · ask** | Summary at about L 72: gold burst, then "Drill complete… call your local emergency number" (6.5 s) |
+| ≈72 → 84 | **Hands off on the summary** for about 5.5 s after the instructor's line ends | The narrator's c07 sits here |
+| ≈84 | Pinch **Try again** | The ghost hands demonstrate once more (about 6 s), then "Your hands now" (about L 92.6) |
+| ≈94.5 | **Round 2:** start about 2 s after "Your hands now" *begins* (the line keeps playing). Then do **exactly 30 pinches, steady 110/min, no drift.** | Gold at 6, arms ink at 12, "30 compressions done" at about L 110.3. That lands just before the 0:00 moment at L 111. |
+| ≈111 → 116 | Hands off for 4–5 s, then **stop the capture** | The render ends the take before the next triage card appears |
 
-Expected summary for this script: triage **2 / 3 first try**. The rate numbers are whatever the run really produces.
+If something goes wrong (a missed drift line, a mis-click), redo the whole take; the film uses it uncut. Fallback pickups are in §5.
 
-## 2. Cut list
+**Hand-off checklist after the take:**
+- Scrub the file for foreign windows and notifications. It must be window-only.
+- Check the Lens audio is audible.
+- Save the file as `evidence/recording/raw.mov`.
+- Release the `record` slot.
+- Run `bash devpost/film/render/render_on_azure.sh` (§3).
 
-Film timecode is mm:ss.ss at 30 fps. Seg 2 maps film = L + 4.8, and seg 5 maps film = L − 2.2.
+## 1. Film structure (film time F)
 
-| Seg | Source in–out (L) | Film in–out | Len | On screen | VO line(s) | Lens audio | Supers |
-|---|---|---|---|---|---|---|---|
-| 1 | *(generated black)* | 0:00.00–0:04.80 | 4.80 | Black | 01 "I did a first-aid course once. Years ago." (0:00.70) | none; room tone `amb_room.wav` at −12 dB, fading in | none |
-| 2 | **0.00–59.60** (continuous) | 0:04.80–1:04.40 | 59.60 | Arrival (0.5 s fade from black) → title → instructor badge and greeting → **HERO ghost demo, uncut** → "Your hands now" → pinches, gold lock, arms guide → drift: amber Faster, ghost back faintly → back to green, ghost fades → "30 compressions done" → triage card 1 → Tap & shout, Check breathing, wrong choice explained, retry, Right call → case 2 card loads | 02 (0:04.80), 03 (0:09.35), 04 (0:20.70), 05 (0:36.00), 06 (0:45.10) | Full, except: **ducked −14 dB** 0:09.40–0:14.35 (greeting) and 0:44.94–0:50.00 (triage intro); **−4 dB** under 04 and 05 (ticks and presses only) | **Honesty super** 0:05.50–0:13.50 |
-| 3 | **62.60–65.20** | 1:04.40–1:07.00 | 2.60 | Case 2 ("Adult found slumped in a chair", checks done): pick **Call · recovery position**; green "Right call: breathing but no response → call, recovery position." | none | Full ("Right call.") | none |
-| 4 | **66.30–67.70** | 1:07.00–1:08.40 | 1.40 | Case 3 card loads: "Casualty 3 of 3 · Adult sat down, feeling faint." | none | Full | none |
-| 5 | **70.60–90.50** (continuous) | 1:08.40–1:28.30 | 19.90 | Case 3 pick **Stay · reassure · ask**, Right call → summary card (DRILL COMPLETE · TRAINING ONLY, real numbers), four gold bursts, ring turns gold → pinch **Try again** → ghost hands begin to descend → fade to black 1:27.30–1:28.30 | 07 (1:18.70), 08 (1:23.30) | Full for finale ("…call your local emergency number. Great work!"); −4 dB under 07; **−18 dB from 1:22.80** (replay voice) and fade out | **Title super** 1:23.80–1:28.30; **honesty super** 1:23.80–1:28.30 |
+The take plays **once, uncut, at 1×**, from Lens start (L 0) to L 112.5. **F = L + 10.0** throughout. There are no cuts inside the Lens footage and no speed changes.
 
-**Total: 88.30 s.**
+| F | Source | On screen | Overlay | Sound |
+|---|---|---|---|---|
+| 0.0–10.0 | **Held frame** of the take at L 0.05 (empty plaza), dimmed, slow 1.00→1.06 push-in, fading in from black 0.5–1.7 | The place where it will happen | **Big timer** "2:00 / THE FIRST TWO MINUTES" fades in at 0.4 and starts counting at **F 1.0** | `heartbeat_fast` (118/min); c01 at 0.6, c02 at 4.9; `hit_low` at 9.85 |
+| 10.0–≈20 | Take L 0 → (vo_watch #1) | Stage grows in, title card "First Response", instructor badge and greeting | Big timer fades out, the **corner pill** (top right, coral dot) fades in at 9.7 | Lens audio on; greeting ducked ×0.12 under c03 and c04; heartbeat continues |
+| ≈20–28.7 | Take, ghost demo | **HERO:** ink circle and arrow; ghost hands press with the ring at 110; chest dips; hands lift and fade | Corner timer | Heartbeat fades out into the Lens metronome; Lens "Heel of one hand…"; c05 after it (Lens ×0.63 under c05) |
+| ≈28.7–≈51 | Take, round 1 | "Your hands now", pinches, gold lock, arms ink, **drift: Faster, ghost returns**, "A little faster", re-lock, "30 compressions done" | Corner timer | Pulse kick enters on the first tick at or after "Your hands now"; the full pulse from the lock (vo_good); c06 in the gap before "A little faster" |
+| ≈51–≈84 | Take, triage and summary | Three cases, one wrong and explained; summary with real numbers and gold burst | Corner timer | Lens carries it; pulse thins to kick ×0.13; the bed stops at the summary |
+| ≈84–≈111 | Take, Try again and round 2 | Summary held (c07); Try again; ghost demo replay (c08; Lens ×0.12); round 2 to "30 compressions done" | Corner timer | Slow `heartbeat_calm` from the summary until round 2; the pulse returns on the new metronome phase; c09 at 118.4 |
+| 119.6–122.5 | Take L 109.6–112.5 | "30 compressions done" | **Big timer** returns to centre; **0:00 in gold** at F 121.0 | `resolve` chord at 121.0; Lens audio fades 121.2–122.4 |
+| 122.5–137.0 | **Built-with-CLAD montage** (14.5 s) | m1 `design-brief.md` 3.5 s → m2 MCP call log scrolling 4.0 s → m3 Blender hands plus the manikin flipping Compress 0/1 on the 110 beat 3.6 s → m4 LEAF PASS lines 3.4 s | Each card carries its own caption | c10, c11, c12; quiet pulse ×0.16 |
+| 137.0–141.0 | Name card over the take's last frame, blurred | **Pulse / Your hands, guided. / a CPR rhythm and triage drill for Spectacles / github.com/thExplorers42/pulse** | | c13 at 137.5; `heartbeat_calm`; fade to black 140.1–141.0 |
 
-**Cuts:**
-- Joins 3/4 and 4/5 are straight cuts with 10 ms audio fades.
-- The case title on the card changes at each join ("Casualty 2 of 3" → "3 of 3"), so the skip reads as moving on, not as a glitch.
-- No dissolves.
+**Total: 141.0 s (2:21).** The timer reads 2:00 at F 0.4–2.0 and 0:00 at F 121.0. That's exactly 120 film seconds.
 
-**Ducking:** the in-Lens greeting and the triage intro are ducked so the narrator can be heard. Their captions stay fully readable on screen.
+**Safety-line rule:** nothing covers the Lens's own labels: the mat safety line, TRAINING MANIKIN, the instructor badge, "Timing only · no depth measured" and SIMULATED STATES. The corner pill sits top right, above the readout. Check it on the real take (§6).
 
-## 3. On-screen supers
+**Edge cases (handled by `film.py`):**
+- If the second triage would start before L 112.5, the take is cut 0.15 s before it and the last frame is held.
+- If "A little faster" never fired, c06 sits after the arms line, and the plan prints a warning.
+- Every overlap prints `WARNING:` in the plan. Read it in the job log.
 
-All supers use the same font: a clean sans, for example Inter Medium from Google Fonts, or the Lens UI font if its licence allows. Text is white at 90% with a soft 40% black box. **Keep the Lens's own labels uncovered:** the safety line on the mat, TRAINING MANIKIN, the instructor badge and the SIMULATED STATES header.
+## 2. Pre-built assets (done, no footage needed)
 
-| Super | Text | Film time | Position |
-|---|---|---|---|
-| Honesty | `Training simulation · not medical advice · call your local emergency number` | 0:05.50–0:13.50 and 1:23.80–1:28.30 | Bottom centre, 30 px, 48 px from the bottom. If it covers the mat's own safety line in the take, move it to the top edge instead. |
-| Title | `First Response` / `a CPR rhythm drill for Spectacles` | 1:23.80–1:28.30 | Upper third, 72 px and 36 px, over the real frame (not a slide) |
+| Path | What |
+|---|---|
+| `audio/vo/c01–c13.wav`, `lines.json`, `narration.json`, `take.mp3` | ElevenLabs Brian narration: one take, split |
+| `audio/music/pulse_110_full.wav`, `pulse_110_kick.wav` | 140 s, 110 bpm exactly, beat 1 at t = 0. Kick, off-beat hat, 16th shaker, a quiet 55 Hz sub breathing per bar. Synthesised (`render/make_audio.py`). |
+| `audio/sfx/heartbeat_fast.wav` (118/min, 30 s), `heartbeat_calm.wav` (62/min, 24 s), `hit_low.wav`, `resolve.wav` | Synthesised, with harmonics so phone speakers carry the heartbeat |
+| `render/overlays/timer_big/000–120.png`, `timer_corner/000–120.png` | Timer frames (IBM Plex Mono, OFL); 000 is gold |
+| `render/overlays/montage/*.png` | m1 brief, m2 MCP log strip plus caption, m3 Blender (Compress 0/1), m4 LEAF. All rebuilt from the real files at render time. |
+| `render/overlays/namecard.png`, `thumb_text.png` | Name card; thumbnail title block |
+| `render/film.py` | measure → plan → render (ffmpeg); also writes the voice-only film, the SRT, the plan and the thumbnail |
+| `render/render_on_azure.sh` | Rebuilds overlays, stages the bundle, runs `burst`, copies the results to `devpost/video/` |
 
-There are **no other supers**: no "sped up" tag (nothing is), and no "AI" tag. The voice disclosures go in the upload description and AUDIT.md, as the story brief says.
+**Tested:** `film.py selftest` built a fake take (test pattern plus the Lens clips at nominal times, Lens start at 2.3 s). It found every event to the millisecond, and rendered a 480×270 preview end to end (141.00 s, −16.3 LUFS). The STT of that mix reads the narration and Lens lines in the right order. **Not tested:** the full 1080p render on Azure's ffmpeg (Ubuntu 24.04, ffmpeg 6.1), which wasn't run per instructions, and detection on a real capture.
 
-## 4. Narration placement
-
-Files are in `vo/`. Each WAV is trimmed, so its length is its slot.
-
-| VO | File | Film start | Length |
-|---|---|---|---|
-| 01 | vo_01.wav | 0.70 | 3.66 |
-| 02 | vo_02.wav | 4.80 | 4.40 |
-| 03 | vo_03.wav | 9.35 | 4.85 |
-| 04 | vo_04.wav | 20.70 | 2.34 |
-| 05 | vo_05.wav | 36.00 | 3.08 |
-| 06 | vo_06.wav | 45.10 | 4.80 |
-| 07 | vo_07.wav | 78.70 | 3.28 |
-| 08 | vo_08.wav | 83.30 | 3.02 |
-
-**Fit check** (L times from `FirstResponse.ts` and the Lens clip lengths):
-- **03** ends at L 9.40. The instructor's demo line starts at L 9.6.
-- **04** sits after `vo_watch` ends (L 15.9) and before "Your hands now" (L 18.2–18.4).
-- **05** ends at L 34.28. `vo_faster` cannot start before L 34.05 (7 s after the arms line) and starts at about L 34.3 with the script above. **This is the tightest fit.** If `vo_faster` lands earlier on the take, slide 05 up to 0.4 s earlier; it can overlap the silent tail of the arms clip.
-- **06** sits over the ducked triage intro and ends before the operator's first triage click.
-- **07** starts after `vo_finale` ends (L 80.66).
-- **08** goes over the ducked replay.
-
-## 5. Render plan: ffmpeg on Azure via `burst` (do not run on the Mac)
-
-Bundle a `render/` folder containing:
-- `take.mov`
-- `vo/vo_01.wav`–`vo_08.wav`
-- `amb_room.wav`, copied from `First Response/Assets/Audio/`
-- `font.ttf`
-- `super_honesty.txt`, `super_title1.txt`, `super_title2.txt` (use `textfile=` so the `·` and `→` need no escaping)
-- `render.sh`, written from the sketch below
-
-Then run:
+## 3. Render (run once `evidence/recording/raw.mov` exists)
 
 ```bash
-COPYFILE_DISABLE=1 burst run -s d16 -t 30 -i render -o out -- 'bash $IN/render.sh'
+cd /Users/saurabh/.t3/worktrees/ar-with-specs/specs-first-response-70714d28810cd4e5
+bash devpost/film/render/render_on_azure.sh            # full 1080p -> devpost/video/final.mp4 (+ voice-only, SRT, thumbnail)
+PREVIEW=1 bash devpost/film/render/render_on_azure.sh  # optional: 480x270 fast check first
 ```
 
-The sketch for `render.sh`:
+The `burst` line inside the script, for reference:
 
 ```bash
-#!/usr/bin/env bash
-set -euo pipefail
-cd "$IN"
-OFF=0.00            # MEASURE: source seconds at Lens start (first mat-growth frame / sfx_arrive onset)
-s(){ python3 -c "print(round($OFF+$1,3))"; }    # L -> source seconds
-FONT="$IN/font.ttf"
-
-# Segments: L in/out
-S2A=$(s 0.00);  S2B=$(s 59.60)
-S3A=$(s 62.60); S3B=$(s 65.20)
-S4A=$(s 66.30); S4B=$(s 67.70)
-S5A=$(s 70.60); S5B=$(s 90.50)
-
-ffmpeg -y -i take.mov \
-  -i vo/vo_01.wav -i vo/vo_02.wav -i vo/vo_03.wav -i vo/vo_04.wav \
-  -i vo/vo_05.wav -i vo/vo_06.wav -i vo/vo_07.wav -i vo/vo_08.wav \
-  -i amb_room.wav \
-  -filter_complex "
-  [0:v]fps=30,crop=1920:1080:0:10,setsar=1,format=yuv420p,split=4[s2][s3][s4][s5];
-  [0:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,asplit=4[t2][t3][t4][t5];
-
-  color=c=black:s=1920x1080:r=30:d=4.8,format=yuv420p,setsar=1[v1];
-  anullsrc=r=48000:cl=stereo,atrim=duration=4.8,aformat=sample_fmts=fltp[a1];
-
-  [s2]trim=${S2A}:${S2B},setpts=PTS-STARTPTS,fade=t=in:st=0:d=0.5[v2];
-  [t2]atrim=${S2A}:${S2B},asetpts=PTS-STARTPTS,afade=t=in:d=0.3,afade=t=out:st=59.59:d=0.01[a2];
-  [s3]trim=${S3A}:${S3B},setpts=PTS-STARTPTS[v3];
-  [t3]atrim=${S3A}:${S3B},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st=2.59:d=0.01[a3];
-  [s4]trim=${S4A}:${S4B},setpts=PTS-STARTPTS[v4];
-  [t4]atrim=${S4A}:${S4B},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st=1.39:d=0.01[a4];
-  [s5]trim=${S5A}:${S5B},setpts=PTS-STARTPTS[v5];
-  [t5]atrim=${S5A}:${S5B},asetpts=PTS-STARTPTS,afade=t=in:d=0.01[a5];
-
-  [v1][a1][v2][a2][v3][a3][v4][a4][v5][a5]concat=n=5:v=1:a=1[vc][lens];
-
-  [lens]volume='if(between(t,9.40,14.35)+between(t,44.94,50.00),0.2,if(gte(t,82.80),0.126,if(between(t,20.70,23.04)+between(t,36.00,39.08)+between(t,78.70,81.98),0.63,1)))':eval=frame[lensd];
-
-  [1:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,adelay=700:all=1[n1];
-  [2:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,adelay=4800:all=1[n2];
-  [3:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,adelay=9350:all=1[n3];
-  [4:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,adelay=20700:all=1[n4];
-  [5:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,adelay=36000:all=1[n5];
-  [6:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,adelay=45100:all=1[n6];
-  [7:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,adelay=78700:all=1[n7];
-  [8:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,adelay=83300:all=1[n8];
-  [n1][n2][n3][n4][n5][n6][n7][n8]amix=inputs=8:normalize=0:duration=longest,volume=1.0,asplit=2[vo][voonly];
-
-  [9:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,atrim=0:7,asetpts=PTS-STARTPTS,afade=t=in:d=0.8,afade=t=out:st=5.0:d=2.0,volume=0.25[room];
-
-  [lensd][vo][room]amix=inputs=3:normalize=0:duration=first,afade=t=out:st=87.3:d=1.0,alimiter=limit=0.89[aout];
-
-  [vc]drawtext=fontfile=${FONT}:textfile=super_honesty.txt:fontsize=30:fontcolor=white@0.9:box=1:boxcolor=black@0.4:boxborderw=12:x=(w-tw)/2:y=h-th-48:enable='between(t,5.5,13.5)+between(t,83.8,88.3)',
-       drawtext=fontfile=${FONT}:textfile=super_title1.txt:fontsize=72:fontcolor=white@0.95:x=(w-tw)/2:y=h*0.16:enable='between(t,83.8,88.3)',
-       drawtext=fontfile=${FONT}:textfile=super_title2.txt:fontsize=36:fontcolor=white@0.9:x=(w-tw)/2:y=h*0.16+92:enable='between(t,83.8,88.3)',
-       fade=t=out:st=87.3:d=1.0[vout]
-  " \
-  -map "[vout]" -map "[aout]" -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -r 30 \
-  -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$OUT/first-response_v1-story.mp4" \
-  -map "[voonly]" -c:a pcm_s16le "$OUT/first-response_v1-voice-only.wav"
+COPYFILE_DISABLE=1 burst run -s d16 -t 45 -i devpost/film/render/_bundle -i evidence/recording/raw.mov -o devpost/film/render/_out -- \
+  'cd $IN/_bundle/film/render && uv run -q --with numpy python film.py measure $IN/raw.mov --out $OUT/events.json \
+   && uv run -q --with numpy python film.py render $IN/raw.mov $OUT --events $OUT/events.json && rm -rf $OUT/_work'
 ```
 
-**Sketch notes:**
-- **Crop:** `crop=1920:1080:0:10` takes 10 px off the top and bottom of the 1100-px window. Check that the safety line on the mat survives. If it doesn't, use `scale=-2:1080,pad=1920:1080:(ow-iw)/2:0` instead.
-- **Duck windows:** they are in film time, and `volume` with `eval=frame` evaluates them on the concatenated program. If any cut point moves, recompute the windows.
-- **Ramps:** the duck edges are hard switches. For smooth 150 ms ramps, use `sidechaincompress` keyed from `[vo]`, or replace the `volume` expression with a piecewise-linear one.
-- **Extra outputs:** a voice-only copy is part of the skill's deliverables, so the sketch writes one. Also keep a Lens-only stem if Saurabh wants to remix.
-- **Versioning:** keep every previous cut as `first-response_v<N>-<label>.mp4` before re-rendering.
+Expect about 2.5 min of VM start-up plus 2–3 min of work, and a few rupees. If it prints SPEND LOCK, stop and tell Saurabh.
 
-## 6. Pickups (only if the main take fails)
+**Outputs, copied to `devpost/video/`:**
+- `final.mp4` (1080p30, x264 CRF 18, AAC 192k, −16 LUFS)
+- `final_voice_only.mp4` (Lens audio plus narration, no music or heartbeat)
+- `final.srt` (narration captions)
+- `thumbnail.png` (1280×720) and `thumbnail_1080.png`
 
-| Pickup | When to use | How it joins |
+`render/events.json` keeps the measured events. An earlier `final.mp4` is kept as `final_prev_HHMM.mp4`.
+
+## 4. If detection misses an event
+
+`film.py measure` prints every event with a match score, and anything below 0.45 is "MISSING". Put the corrections in `devpost/film/render/events.override.json`. Use Lens seconds, except `OFF`, which is the take second at which the stage starts growing. Then re-run the script; the override is bundled automatically. Example:
+
+```json
+{"OFF": 2.10, "watch1": 10.05, "yourturn1": 18.65, "arms": 29.4, "faster": 36.9, "finale": 72.8, "watch2": 84.2}
+```
+
+To check placements locally without rendering, run `~/.cache/hackathon-demo-video/venv/bin/python devpost/film/render/film.py plan --events devpost/film/render/events.json`.
+
+## 5. Pickups (only if a re-take is impossible)
+
+| Problem | Fix | Disclose |
 |---|---|---|
-| P1: drift re-run | `vo_faster` didn't fire, or the ghost return is hard to see | Replace seg 2's L 29.8–40.1 with the same span from run 2, cutting on a pinch at L ≈29.8 (count 17 on both). Declare "drift beat from a second run" in AUDIT.md. |
-| P2: closer hero | Hand stacking doesn't read at phone size | Replace L 9.6–15.9 with the same span from a closer-camera run, cutting on the demo start. The narrator is silent there, and the Lens audio comes with the pickup. Declare it in AUDIT.md. |
+| "A little faster" didn't fire | Keep the take. The ghost return still shows the drift, and c06 carries the beat. | none |
+| Round 2 too short (fewer than 30 pinches before you stopped) | Keep it. The last frame holds under 0:00. | none |
+| Lens audio missing | Write `events.override.json` by hand from the frames, and rely on the metronome-phase estimate (watch1 + 0.545 s). | none |
+| Foreign window or notification in frame | **Re-take.** Don't patch. | n/a |
 
-## 7. QC before showing anyone
+## 6. QC before showing anyone
 
-- Look at a frame every 2 s for foreign content (window-only capture).
-- Check the safety line, TRAINING MANIKIN and the instructor badge are readable at 1080p.
-- Run speech-to-text on the final mix: every narrator line must be intelligible over the Lens audio.
-- Confirm no narrator line overlaps an unducked Lens line, especially VO 05 against `vo_faster`.
-- Write `AUDIT.md`. It must list:
-  - narrator: gpt-4o-mini-tts "ash" (synthetic);
-  - instructor: gpt-4o-mini-tts "coral" (synthetic, scripted);
-  - edits: black open, cuts in triage cases 2–3, ducking, any pickups;
-  - no speed changes;
-  - mouse clicks stand in for pinches;
-  - the summary numbers are the real ones from this run.
+1. `ffprobe` duration is 141.0 s, and the timer reads 0:00 exactly when "30 compressions done" (or the held frame) shows.
+2. Frames every 5 s at full size: corner pill clear of the Lens labels; nothing foreign; the held hook frame really is the empty plaza.
+3. STT of `final.mp4`: all 13 narrator lines are intelligible, and no narrator line sits on an unducked Lens line.
+4. Pulse on the beat: in `final_voice_only` against `final`, the kick should land on the Lens ticks. If it flams, set `"tick1"` in the override.
+5. Write `devpost/film/AUDIT.md` from the disclosures in `devpost/video/upload.md`, with the real event times and summary numbers.

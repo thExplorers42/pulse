@@ -1,79 +1,84 @@
-# Story brief: First Response
+# Story brief: Pulse (Lens project "First Response"), countdown cut v2
 
-**Project in one line** (checked against `First Response/Assets/Scripts/FirstResponse.ts`): a Spectacles Lens drill on a labeled virtual training manikin.
-- Ghost hands demonstrate hand position and rhythm on the lower half of the breastbone, then fade.
-- You pinch in rhythm. Only timing is read, and no depth is measured. You're coached toward 100–120 per minute by a metronome ring, a rate gauge, and a ghost that comes back only when you drift.
+Previous brief (first-person "I did a course once", 88 s, no music): [story-brief.v1.md](story-brief.v1.md).
+
+**Project in one line** (checked against `First Response/Assets/Scripts/FirstResponse.ts`): a Spectacles Lens drill on a labelled virtual training manikin.
+- Life-size ghost hands show where and how fast, then fade.
+- You pinch in rhythm. Only timing is read; no depth is measured. You're coached to 100–120 a minute by a metronome ring at 110. The ghost comes back only when you drift.
 - A scripted, synthetic-voice "simulated remote instructor" draws marks on the manikin.
-- A three-case triage drill uses simulated states.
-- The drill ends with a summary and Try again.
+- Three simulated triage cases, then a summary and Try again.
+
+**Name on the film:** **Pulse**, "Your hands, guided." (from `.coordination/NAMES.md`). The in-Lens title card still says "First Response". It's real product UI, so we leave it.
 
 ## The six answers
 
-1. **Whose moment?** Someone who took a first-aid course once, years ago, kneeling at a training manikin. They realize they don't remember how fast or exactly where, and they know that not knowing is what makes people freeze. Feeling: quiet unease ("would I just stand there?").
-2. **Why do today's options fail them?** A video on a phone shows *someone else's* hands on *someone else's* manikin. You have to look away to watch it, and you can't hold a phone while your hands are on a chest. Hands-on courses are good, but most people take one once.
-3. **The one reframing insight:** *Don't watch the instructor's hands. Put them on the manikin, in your view, and let them go when you've got it.* The repeatable line: **"The hands showed me once. Then they let go."**
+1. **Whose moment?** You, at a café table. The man at the next table collapses. Someone calls for help. For the next two minutes it's you, and you freeze. You can't remember how fast to press, or where your hands go. The feeling is urgency, then hesitation.
+2. **Why do today's options fail them?** Most people took a course once, years ago, and rhythm and hand position fade. A phone video shows someone else's hands on someone else's manikin. You have to look away to watch it, and you can't hold a phone while your hands are on a chest.
+3. **The one reframing insight:** *Don't make people remember. Put the hands on the manikin, in their view, at real size. Let the hands go as soon as the person has it, and bring them back the moment they drift.* The repeatable line is **"The hands showed you once. Then they let go."**
 4. **What makes it real?**
-   - Real Lens Studio Interactive Preview footage of the whole drill.
-   - The Lens's own sound carries the middle: the metronome tick, the press sounds, the gold lock chime, and the instructor's captioned synthetic voice.
-   - Real numbers from that run on the summary card.
-   - No external statistic. We chose not to cite one rather than risk an unverified medical number. The final narration ([voiceover.md](voiceover.md)) has none. TODO(lead): add one only if it's verified against its source and logged in AUDIT.md.
-5. **The one strong example, start to finish:** one complete drill, from arrival and the ghost demo, through 30 compressions (locking in, drifting slow, the ghost returning and fading again) and one triage case with a wrong choice corrected in place, to the summary with that run's real numbers.
-6. **How does the person end?** They stop guessing. The summary shows the rhythm was theirs, the instructor closes with "In a real emergency, call your local emergency number" (the product's own line), and they pinch **Try again**. Closing line: *"Next time, I'd know where my hands go."*
+   - One continuous, uncut, real-time window recording of Lens Studio Interactive Preview: the whole drill twice.
+   - The Lens's own sound: the 110/min metronome tick, presses, the lock chime and the instructor's captioned voice.
+   - The real summary numbers from that run.
+   - Real build evidence at the end: the design brief, the MCP call log, the Blender renders and the LEAF pass log.
+   - No medical statistics, because we have none we've verified.
+5. **The one strong example, start to finish:**
+   - A first-timer's full drill: the ghost demo, then "Your hands now". They lock gold, drift slow, and the ghost comes back. They recover and gold re-locks.
+   - Three triage cases. One wrong choice is explained in place and then corrected.
+   - The summary with a gold burst.
+   - Then **Try again**: the hands demonstrate once more, and the second round runs clean to "30 compressions done" as the timer reaches 0:00.
+6. **How does the person end?** Steady instead of frozen. The heartbeat that opened the film has become the 110 beat under their own hands. Closing line: **"Two minutes. Now they're yours."**
 
 ## Choices
 
-- **Hook shape:** a lived moment in first person ("I did a course once. Years ago."). It's quiet, not dramatic. We don't stage an emergency, so there's no fake collapse and nothing that implies real-emergency use.
-- **Register and music:** calm, warm and steady, like a good instructor's room. **No music bed.** The metronome tick *is* the soundtrack, and it sets the 110 per minute pace for the whole middle. Room tone (`amb_room.wav`) sits under the cold open.
-- **Narrator voice:** an adult, unhurried, slightly self-conscious first-person voice. It must be clearly different from the instructor's "coral" voice so viewers never confuse the learner with the instructor. Preferred: Saurabh's own voice. Alternative: a different TTS voice. **Done for v1:** Azure gpt-4o-mini-tts voice **"ash"** (male, calm, conversational; clearly unlike the instructor's "coral"), in `vo/`. TODO(lead): keep it, or record your own voice to the same slot lengths (see [edit-list.md](edit-list.md) §4).
-- **Narration share:** about 25%. The Lens carries the hero, the coaching and the triage beats with its own voice, ticks and captions. Narration fills only the gaps: the moment, the failure, the insight and the payoff.
-- **Tech in the story?** No. CLAD, MCP and LEAF belong in the written description and the README. **LEAF beat: dropped.** In a film about the learner's moment it would read as a feature list, so the LEAF run goes in the written description and the README.
-- **Nearest reference:** Aevy's short, for the first-person cold open and one reframing insight. The Quarter Turn film, for letting the Lens's silence and its own sounds carry the hero moment.
-- **Real-world footage:** none. Every shot is **recorded from the Lens Studio Preview window only**, with window-only ScreenCaptureKit capture or Lens Studio's own preview capture, never region or full-screen recording. Check every frame for foreign content.
-- **Length:** **about 88 s** (hard cap under 3:00). The film follows the Lens's real-time run once, with no padding and no speed changes. The old 150 s target came from padding. The cut is in [edit-list.md](edit-list.md).
+- **Hook shape: countdown.** A visible **2:00 timer** and a **heartbeat** start in the first second on "A man at the next table collapses". The timer is honest. It counts real film time, 2:00 at F 1.0 to 0:00 at F 121.0, over a take that plays uncut at 1×.
+- **Register:** urgent, then calm resolve. The fast heartbeat (118/min) hands over to the Lens's own 110/min metronome when the ghost hands begin. The urgency becomes rhythm. At 0:00 the timer turns gold over a single warm chord, and a slow heartbeat (62/min) sits under the name card.
+- **Music:** minimal. It's a synthesised percussion pulse at **exactly 110 bpm**, phase-locked to the Lens metronome. The render measures the first tick and lines the bed up with it. Kick only from "Your hands now", the full pulse from the gold lock, thinner under triage, and gone at the summary. There's no melody and no copyrighted audio.
+- **Voice: one calm, assured instructor.** ElevenLabs **"Brian"** (premade; deep, resonant, comforting), `eleven_v3`, one continuous take split per line.
+  - It's male and low, so it never blurs with the in-Lens instructor's brighter female "coral" voice.
+  - It speaks to "you", as a good trainer would.
+- **Narration share:** 13 lines, 47 s of 141 s, about a third. The Lens's voice and ticks carry the hero moment, the coaching and the triage. The narrator speaks only in the gaps, and is ducked under nothing important. The two exceptions: the Lens greeting is ducked under the hook (its caption stays on screen), and the replayed demo line in round 2 is ducked because the viewer has already heard it.
+- **Tech in the story?** Not in the story. It gets a **14.5 s "built with CLAD" montage at the end**, after the timer resolves, as the winners did. The montage is real evidence only:
+  - plan-lens brief;
+  - Lens Studio MCP call log (296 calls);
+  - Blender/MPFB hands and manikin (Compress morph 0↔1, flipped at 110 bpm);
+  - LEAF `first_response_drill` PASSED.
+- **Nearest reference:**
+  - Aevy's short: a person in a moment in the first seconds, and the problem felt before the product.
+  - SkyHangar and Footlight (WINNERS-PATTERNS): a hook line in the first 10 s, a process montage at the end, a ~2:20 runtime.
+- **Real-world footage:** none. Everything is the Lens Studio Preview window (window-only capture) or a project file.
+- **Length: 2:21 (141.0 s).** The timer needs 120 real seconds. The cold open takes 10 of them, so the hook and the Lens share the honest two minutes. The montage and name card add 18.5 s after 0:00. That's under the 3:00 cap and in the winners' 2:20–2:47 band.
 
-## Framing (training simulation, no medical claims)
+## Beats
 
-- The film calls it a *drill* and *practice* on a *training manikin*. It never says it teaches CPR, certifies anyone, or measures compression quality.
-- The narration doesn't speak disclaimers (that's the skill rule). The Lens's own labels are part of the product and are in frame throughout: the safety line on the mat, TRAINING MANIKIN, SIMULATED REMOTE INSTRUCTOR · scripted · synthetic voice, SIMULATED STATES, and "Timing only · no depth measured". Keep those visible and readable in the shots; don't crop them out.
-- The only "emergency" words in the film are the Lens's own closing line: call your local emergency number.
+| # | Film | Beat | Line | Picture | Sound |
+|---|---|---|---|---|---|
+| 1 | 0:00–0:10 | **Moment** | c01 "A man at the next table collapses. Someone calls for help." c02 "Until it arrives, the first two minutes are yours." | Black, then the held first frame of the take: the empty evening plaza where the stage will appear, dimmed, with a slow push-in. A big **2:00** starts counting at 0:01 with "THE FIRST TWO MINUTES". | Fast heartbeat |
+| 2 | 0:10–0:20 | **Failure** | c03 "Maybe you took a course once. Years ago. Do you remember how fast? Or where your hands go?" c04 "Here, the hands come to you." | A low hit on the cut. The timer shrinks to a corner pill. The mat and manikin grow in, then the title card, then the instructor badge and its caption. | Heartbeat under the Lens; greeting ducked |
+| 3 | 0:20–0:29 | **Insight / hero** | *(narrator silent)*, then c05 "They show you once." | Ink circle and arrow. **Life-size interlocked ghost hands press with the ring at 110 while the chest dips**, then lift and fade. | The heartbeat gives way to the Lens metronome; the Lens says "Heel of one hand…" |
+| 4 | 0:29–0:51 | **Proof: rhythm** | *(silent)*, then c06 "Drift, and they come back." at the drift | "Your hands now"; pinches; the ring goes gold ("That's the rhythm"); arms ink at 12; slowing down: amber Faster and the ghost returns; "A little faster"; back in band and gold again; "30 compressions done" | Pulse bed enters on the beat, full at the lock |
+| 5 | 0:51–1:22 | **The harder part** | *(Lens carries it)* | Triage: three simulated cases; one wrong choice explained in place, then right; summary card with real numbers and a gold burst | Lens voice and SFX; the bed thins, then stops at the summary |
+| 6 | 1:22–1:51 | **Payoff → second round** | c07 "The hands showed you once. Then they let go." c08 "Practise the first two minutes here. So your hands already know them." | Summary held; **Try again**; the hands demonstrate once more; the second round runs clean | A slow heartbeat, then the pulse returns on the new metronome phase |
+| 7 | 1:51–2:02.5 | **Resolution** | c09 "Two minutes. Now they're yours." | "30 compressions done" in gold; the timer grows back to centre and reads **0:00 in gold** | A warm resolve chord |
+| 8 | 2:02.5–2:17 | **Built with CLAD** | c10 "Pulse began as a plan-lens design brief." c11 "CLAD built it through the Lens Studio M C P." c12 "The hands and the manikin came from Blender. And LEAF tests the whole drill, start to finish." | `design-brief.md` → MCP call log scrolling → Blender hands plus the manikin chest flipping Compress 0/1 at 110 bpm → LEAF PASS lines | Quiet pulse |
+| 9 | 2:17–2:21 | **Name** | c13 "Pulse. Your hands, guided." | Name card over the blurred last frame, with github.com/thExplorers42/pulse | Slow heartbeat, fade |
 
-## Beats → shots
+Shots and timecodes are in [edit-list.md](edit-list.md), and the words in [voiceover.md](voiceover.md).
 
-The full shot list is in [shot-list.md](shot-list.md), and the timed narration is in [voiceover.md](voiceover.md).
+## Disclosures (in upload.md and AUDIT.md, never in the film)
 
-| # | Beat | Line | Picture | Sound |
-|---|---|---|---|---|
-| 1 | Moment | "I did a first-aid course once. Years ago." (over 4.8 s of black) | Arrival: mat and manikin grow in, with the safety line and TRAINING MANIKIN | Room tone, arrival chime |
-| 2 | Failure | "How fast? Where do my hands go? … I'd guess." / "Videos show someone else's hands. Mine would be busy." | Title card at the manikin; the instructor badge appears | Instructor greeting (Lens), ducked |
-| 3 | Insight + hero | *(narrator silent)*, then "They show me once." | **Ghost hands settle on the breastbone, press with the ring, fade: "Your hands now"** | Ticks, ghost whoosh, Lens voice |
-| 4 | Proof: rhythm | Narration silent | Pinching, count climbing, "Good rhythm", the ring locking gold, the ghost gone | Press sounds, lock chime, Lens voice |
-| 5 | Proof: drift | "When I drift, they come back." | "Faster" in amber, ghost returns faintly, instructor "A little faster", back to green "Good rhythm" and the ghost fades (gold can't re-lock before 30) | Lens voice |
-| 6 | Annotation | none | Pink "Keep arms straight" ink drawn on the manikin | Lens voice |
-| 7 | The hard part | "Then the part I'd actually freeze on." | Triage case 1: Tap & shout, Check breathing, wrong choice, explanation, right call | Lens SFX and voice |
-| 8 | Payoff | Summary numbers | Summary card, gold burst, the instructor's closing line | Finale, Lens voice |
-| 9 | Resolution | "Next time, I'd know where my hands go." | Try again; title over a real frame | Tick fades out |
-
-## Disclosures (upload description and AUDIT.md, never in the film)
-
-- **AI voice:** the in-Lens instructor is Azure OpenAI gpt-4o-mini-tts, voice "coral". The v1 narrator is also synthetic: Azure gpt-4o-mini-tts, voice "ash", a composite first-person persona. (Update this if Saurabh records his own voice.)
-- **Music:** none.
-- **Edits (planned, [edit-list.md](edit-list.md)):**
-  - 4.8 s black opening;
-  - one continuous take from Lens start to triage case 2;
-  - two short cuts that skip the checks in triage cases 2 and 3;
-  - the in-Lens greeting and triage intro ducked under the narrator;
-  - an end super over the real frame;
-  - **no speed changes**.
-
-  If pickup P1 (drift beat from a second run) or P2 (closer hero) is used, say so. TODO(lead): confirm against the actual cut.
-- **Mouse input:** pinches are mouse clicks in Interactive Preview. The pinch stands in for compression timing only. There's no depth.
-- **Staged scenes:** none. The first-person narrator is a composite persona, not a real incident.
-- **Sample data:** casualty states are simulated by design. Summary numbers come from the recorded run.
+See [../video/upload.md](../video/upload.md). In short:
+- AI coding agents built it, directed by the team.
+- The narrator is synthetic (ElevenLabs Brian) and so is the in-Lens instructor (Azure gpt-4o-mini-tts "coral").
+- Music and heartbeat are synthesised in code.
+- The café collapse is spoken scene-setting only.
+- The instructor and casualty states are simulated, and mouse clicks stand in for pinches.
+- The hook holds one frame for 10 s. Otherwise the take is one uncut real-time recording.
+- It's not medical advice.
 
 ## Stranger test (fill after the cut)
 
-- Problem felt within about 10 s? TODO(lead)
-- One repeatable line? "The hands showed me once. Then they let go." TODO(lead): confirm it lands.
-- One example seen through to the payoff? TODO(lead)
-- Twist still a surprise? There's no twist. The reveal is the hero moment, and it must not be shown or described in the title card or opening line.
-- Not yet listened to by a human: everything. The narrator WAVs have only been checked by speech-to-text, and all eight transcripts match the script. TODO(lead)
+- Problem felt within about 10 s? It should be, from the timer, the heartbeat and c01–c02. TODO(lead): confirm.
+- One repeatable line? "The hands showed you once. Then they let go."
+- One example seen through to the payoff? Yes, if the take follows the operator script: two full rounds and three triage cases.
+- Twist still a surprise? The ghost hands aren't named before they appear. c04 only says "the hands come to you".
+- Not yet listened to by a human: everything. The narration take passed speech-to-text with no misses, except "plan-lens" heard as "planned lens", and the on-screen caption spells it. A local preview mix (fake take) also transcribed cleanly in order.

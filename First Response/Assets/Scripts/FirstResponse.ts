@@ -640,6 +640,7 @@ export class FirstResponse extends BaseScriptComponent {
       const m = this.iconMaterial.clone();
       m.mainPass.depthWrite = false;
       m.mainPass.baseColor = WHITE;
+      if (this.instructorIcon) m.mainPass.baseTex = this.instructorIcon;
       img.mainMaterial = m;
     }
     const sp = this.solid(portrait, "Speaking Ring", (g) => g.ringXY(5.0, 5.7, 64, 0.1), PINK);
@@ -654,7 +655,7 @@ export class FirstResponse extends BaseScriptComponent {
     const arrowPath: vec3[] = [];
     for (let k = 0; k <= 16; k++) {
       const t = k / 16;
-      arrowPath.push(new vec3(lerp(-30, -1.5, t), lerp(H + 26, H + 9, t) + Math.sin(t * Math.PI) * 7, lerp(-8, 0, t)));
+      arrowPath.push(new vec3(lerp(-17, -1.5, t), lerp(H + 32, H + 9, t) + Math.sin(t * Math.PI) * 5, lerp(-4, 0, t)));
     }
     this.addInk("Ink Arrow", [arrowPath], [new vec3(-1.5, H + 9, 0), new vec3(0.3, -1, 0)]);
     const circle: vec3[] = [];
@@ -760,7 +761,12 @@ export class FirstResponse extends BaseScriptComponent {
 
   private applyGhostMaterials(root: SceneObject): void {
     const visuals = root.getComponents("Component.RenderMeshVisual") as RenderMeshVisual[];
-    for (const v of visuals) v.mainMaterial = root.name.indexOf("Shell") >= 0 ? this.shellMat : this.ghostMat;
+    for (const v of visuals) {
+      const shell = root.name.indexOf("Shell") >= 0;
+      v.mainMaterial = shell ? this.shellMat : this.ghostMat;
+      // Body draws first and writes depth, so the inside-out shell only shows past the body's silhouette (a rim).
+      v.setRenderOrder(shell ? 2 : 1);
+    }
     for (let i = 0; i < root.getChildrenCount(); i++) this.applyGhostMaterials(root.getChild(i));
   }
 
@@ -1190,8 +1196,8 @@ export class FirstResponse extends BaseScriptComponent {
       const descend = smooth(t / 1.0);
       lift = (1 - descend) * 22;
       target = GHOST_MAX * smooth(t / 0.6);
-      if (t > 1.0 + BEAT * 6) {
-        const out = smooth((t - 1.0 - BEAT * 6) / 1.0);
+      if (t > 1.0 + BEAT * 10) {
+        const out = smooth((t - 1.0 - BEAT * 10) / 1.0);
         lift = out * 14;
         target = GHOST_MAX * (1 - out);
         if (out >= 1) {
@@ -1227,9 +1233,11 @@ export class FirstResponse extends BaseScriptComponent {
     const goldTarget = this.isLocked() ? 1 : 0;
     this.ghostTint += (goldTarget - this.ghostTint) * Math.min(1, dt * 3);
     const c = mix(CYAN, GOLD, this.ghostTint);
-    this.ghostMat.mainPass.baseColor = new vec4(c.x, c.y, c.z, this.ghostAlpha * 0.55);
+    const body = mix(c, WHITE, 0.3);
+    this.ghostMat.mainPass.baseColor = new vec4(body.x, body.y, body.z, this.ghostAlpha * 0.78);
     const r = mix(new vec4(0.75, 0.97, 1, 1), GOLD, this.ghostTint);
-    this.shellMat.mainPass.baseColor = new vec4(r.x * this.ghostAlpha, r.y * this.ghostAlpha, r.z * this.ghostAlpha, 1);
+    const rim = this.ghostAlpha * 0.18;
+    this.shellMat.mainPass.baseColor = new vec4(r.x * rim, r.y * rim, r.z * rim, 1);
   }
 
   private updateRings(dt: number): void {

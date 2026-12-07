@@ -75,7 +75,7 @@
   BlendShapesEnabled: true
   BlendNormals: false
   BlendShapes:
-    {}
+    Compress: 0.000000
 - !<RenderMeshVisual/384772c2-4b2a-47b3-4ae6-52e0270ee080>
   PrefabRemaps:
     []
@@ -95,7 +95,7 @@
   BlendShapesEnabled: true
   BlendNormals: false
   BlendShapes:
-    {}
+    Compress: 0.000000
 - !<SceneObject/75c3912a-3e44-4f7e-52f5-36ad13f00128>
   PrefabRemaps:
     []

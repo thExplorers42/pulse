@@ -1,17 +1,16 @@
 - !<AssetImportMetadata/a2d3d793-c248-4384-bfb4-d8db89451bab>
   ImportedAssetIds:
-    .hidden/MatVinyl: !<reference> 3f8abf78-e4f1-45b6-8289-0368f9a195a2
+    .hidden/MatFabric: !<reference> 5f01baa2-66a8-455f-9172-c25e637df8cd
     26ba073d67b9d0dd: !<reference> 23ca6d3f-3364-4c35-8e0e-89f8357aa391
     4fb361a4465061b2: !<reference> 9e151b48-d7f3-4c8a-9cb0-037d10aa5045
     657c264db4d38ac9: !<reference> f86a273b-1900-4801-9db9-9c6f5605e74c
     88ab437fd121cc69: !<reference> 83387e37-81be-46b5-8b91-dfb6266251da
-    Materials/MatVinyl: !<reference> 21eb68a0-9b5a-4d54-8e5e-d7c5cc95a411
-    Materials/MatVinyl|MatVinyl|GraphPassInfo: !<reference> 22d42753-ef4b-483c-a90d-77894298313b
+    Materials/MatFabric: !<reference> e0d15de2-be68-4753-9427-a6a1f75c922d
+    Materials/MatFabric|MatFabric|GraphPassInfo: !<reference> 76ea636d-ad84-48af-809c-d8bf312becc3
     Meshes/TrainingMat: !<reference> 4a456bef-3a6f-4c7f-8b0c-d0f614d644f5
     Scene: !<reference> 4aa95663-6feb-41af-9566-f16def9ceb7f
-    Textures/leather_white_nor_gl_1k: !<reference> 1b0eade2-fb18-467e-a7e1-28af3a9104d7
+    Textures/Fabric030_1K-JPG_NormalGL: !<reference> ca901408-a276-42d6-9785-5b20e74712ef
     Textures/mat_basecolor: !<reference> 4813c53e-719d-4f32-bfb3-16cfe2c0ce14
-    Textures/mat_metalrough: !<reference> 093c30b0-14a1-4327-be32-14000fb25863
     cf6917889ea8208f: !<reference> 94a4197a-7f08-43e8-9f15-12a23b6508e5
   ImporterName: GltfImporter
   PrimaryAsset: !<reference> 4aa95663-6feb-41af-9566-f16def9ceb7f

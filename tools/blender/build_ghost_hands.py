@@ -36,27 +36,27 @@ SHELL_OFFSET = 0.0025
 # ---- pose parameters (degrees). flex > 0 curls toward the palm.
 P = {
     LOWER: dict(
-        dorsi=float(os.environ.get('GH_DORSI_L', 68)), dev=float(os.environ.get('GH_DEV_L', 16)),
+        dorsi=float(os.environ.get('GH_DORSI_L', 84)), dev=float(os.environ.get('GH_DEV_L', 18)),
         fingers={  # name: (abduction, mcp, pip, dip)
-            'index': (-6, -16, 38, 18), 'middle': (-1, -18, 42, 20),
-            'ring': (4, -18, 42, 20), 'pinky': (9, -14, 38, 18)},
-        thumb=(8, 6, 10, 10)),    # (adduct toward index, cmc flex, mcp flex, ip flex)
+            'index': (-3, -14, 20, 10), 'middle': (-1, -15, 22, 10),
+            'ring': (1, -15, 22, 10), 'pinky': (3, -13, 20, 10)},
+        thumb=(14, -28, -6, 6)),    # (adduct toward index, cmc flex, mcp flex, ip flex)
     UPPER: dict(
-        dorsi=float(os.environ.get('GH_DORSI_U', 62)), dev=float(os.environ.get('GH_DEV_U', 16)),
+        dorsi=float(os.environ.get('GH_DORSI_U', 88)), dev=float(os.environ.get('GH_DEV_U', 18)),
         fingers={
-            'index': (-6, 42, 52, 24), 'middle': (-1, 46, 56, 26),
-            'ring': (4, 46, 56, 26), 'pinky': (9, 42, 52, 24)},
-        thumb=(4, 8, 14, 12)),
+            'index': (-3, 32, 50, 24), 'middle': (-1, 35, 52, 26),
+            'ring': (1, 35, 52, 26), 'pinky': (3, 32, 50, 24)},
+        thumb=(10, -12, 6, 8)),
 }
 FINGERS = ('index', 'middle', 'ring', 'pinky')
 
 # ---- placement (glTF-ish intent, written in Blender coords below)
-BACK_LEAN = math.radians(float(os.environ.get('GH_LEAN', 17)))    # forearm tilt toward learner
-SPLAY = math.radians(float(os.environ.get('GH_SPLAY', 22)))       # forearm tilt sideways (V)
-LIFT = math.radians(float(os.environ.get('GH_LIFT', 7)))          # lower hand pitched heel-down
-UPPER_DX = float(os.environ.get('GH_UDX', 0.006))   # extra lateral shift of upper hand (m, +X)
-UPPER_DY = float(os.environ.get('GH_UDY', 0.012))   # upper hand shifted toward learner (m)
-UPPER_GAP = 0.002
+BACK_LEAN = math.radians(float(os.environ.get('GH_LEAN', 15)))    # forearm tilt toward learner
+SPLAY = math.radians(float(os.environ.get('GH_SPLAY', 18)))       # forearm tilt sideways (V)
+LIFT = math.radians(float(os.environ.get('GH_LIFT', 9)))          # lower hand pitched heel-down
+UPPER_DX = float(os.environ.get('GH_UDX', 0.009))   # extra lateral shift of upper hand (m, +X)
+UPPER_DY = float(os.environ.get('GH_UDY', -0.018))   # upper hand shifted toward learner (m)
+UPPER_GAP = -0.004
 
 
 def log(*a):
@@ -69,7 +69,7 @@ macro = TargetService.get_default_macro_info_dict()
 macro.update({'gender': 0.6, 'age': 0.5, 'muscle': 0.55, 'weight': 0.5, 'height': 0.5,
               'proportions': 0.5, 'race': {'asian': 0.34, 'caucasian': 0.33, 'african': 0.33}})
 body = HumanService.create_human(mask_helpers=False, detailed_helpers=False, extra_vertex_groups=True,
-                                 feet_on_ground=True, scale=0.1, macro_detail_dict=macro)
+                                 feet_on_ground=False, scale=0.1, macro_detail_dict=macro)
 C.activate(body)
 bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
 for m in list(body.modifiers):
@@ -346,7 +346,7 @@ def solve_yaw(s, side_sign, pitch):
 side = {LOWER: -1, UPPER: 1}       # left forearm to -X, right to +X
 X = {}
 for s, o in pieces.items():
-    pitch = LIFT if s == LOWER else LIFT * 0.5
+    pitch = LIFT if s == LOWER else LIFT * 1.6
     yaw = solve_yaw(s, side[s], pitch)
     R = place(s, yaw, pitch)
     u = forearm_dir(s, R)
@@ -360,15 +360,31 @@ for s, o in pieces.items():
 
 lo_o, up_o = pieces[LOWER], pieces[UPPER]
 # lower hand: heel lowest point -> origin
+def group_mask(o, gname, thr=0.5):
+    g = o.vertex_groups[gname].index
+    return np.array([any(x.group == g and x.weight > thr for x in v.groups) for v in o.data.vertices])
 co = np.array([v.co[:] for v in lo_o.data.vertices])
-i = int(np.argmin(co[:, 2]))
+pm_lo = group_mask(lo_o, f'hand_{LOWER}')
+idx = np.where(pm_lo)[0]
+i = int(idx[np.argmin(co[idx, 2])])
 heel = Vector(co[i])
+for j in np.argsort(co[:, 2])[:1]:
+    vv = lo_o.data.vertices[int(j)]
+    gs = sorted(((x.weight, lo_o.vertex_groups[x.group].name) for x in vv.groups), reverse=True)[:3]
+    log('lowest vertex', tuple(np.round(co[j] - np.array(heel), 3)), gs)
+log('lower: lowest overall z', round(co[:, 2].min() - heel.z, 4), '(<0 means something below the heel)')
 lo_o.data.transform(Matrix.Translation(-heel)); lo_o.data.update()
 log('lower heel was', tuple(round(x, 3) for x in heel))
 
 # upper hand: wrist over the lower wrist (shifted toward learner + laterally), palm resting on the lower dorsum
 w_lo = Vector((0, 0, 0)) - heel                      # lower wrist in the new frame (wrist was at origin pre-shift)
-up_o.data.transform(Matrix.Translation(w_lo + Vector((UPPER_DX, -UPPER_DY, 0.05))))
+co_l = np.array([v.co[:] for v in lo_o.data.vertices])
+c_lo = Vector(co_l[pm_lo].mean(0))
+co_u = np.array([v.co[:] for v in up_o.data.vertices])
+pm_up = group_mask(up_o, f'hand_{UPPER}')
+c_up = Vector(co_u[pm_up].mean(0))
+d = c_lo - c_up
+up_o.data.transform(Matrix.Translation(Vector((d.x + UPPER_DX, d.y - UPPER_DY, d.z + 0.06))))
 up_o.data.update()
 dg = bpy.context.evaluated_depsgraph_get()
 bvh_lo = BVHTree.FromObject(lo_o, dg)
@@ -387,7 +403,7 @@ for v in up_o.data.vertices:
 if drop > 1e8:
     drop = 0.05
 up_o.data.transform(Matrix.Translation((0, 0, -(drop - UPPER_GAP)))); up_o.data.update()
-log('upper drop', round(drop, 4))
+log('upper drop', round(drop, 4), 'upper min z', round(min(v.co.z for v in up_o.data.vertices), 4))
 
 # ------------------------------------------------------------------ GhostHands + GhostShell
 hands = C.join([lo_o, up_o], 'GhostHands')
@@ -445,13 +461,18 @@ if '--no-preview' not in ARGS:
         o = bpy.data.objects.new('L', d); sc.collection.objects.link(o)
         o.location = loc
         o.rotation_euler = (ctr - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
-    light(ctr + Vector((-0.6, -0.8, 1.0)), 120, 0.8)
-    light(ctr + Vector((0.9, 0.3, 0.5)), 50, 0.8)
-    light(ctr + Vector((0.2, 0.9, 0.6)), 60, 0.8)
+    light(ctr + Vector((-0.6, -0.8, 1.0)), 14, 0.8)
+    light(ctr + Vector((0.9, 0.3, 0.5)), 5, 0.8)
+    light(ctr + Vector((0.2, 0.9, 0.6)), 7, 0.8)
     cd = bpy.data.cameras.new('cam'); cd.lens = 70
     cam = bpy.data.objects.new('cam', cd); sc.collection.objects.link(cam); sc.camera = cam
-    sc.render.engine = 'BLENDER_EEVEE'
-    sc.eevee.taa_render_samples = 16
+    sc.render.engine = os.environ.get('GH_ENGINE', 'BLENDER_EEVEE')
+    if sc.render.engine == 'BLENDER_WORKBENCH':
+        sc.display.shading.light = 'STUDIO'
+        sc.display.shading.color_type = 'SINGLE'
+        sc.display.shading.show_cavity = True
+    if sc.render.engine != 'BLENDER_WORKBENCH':
+        sc.eevee.taa_render_samples = 16
     sc.render.resolution_x = sc.render.resolution_y = 1024
     sc.view_settings.view_transform = 'Standard'
     sc.render.image_settings.file_format = 'PNG'
@@ -464,9 +485,11 @@ if '--no-preview' not in ARGS:
         views['front'] = Vector((0.15, 1, 0.35))
         views['low'] = Vector((0.6, 0.6, 0.15))
     for name, dv in views.items():
-        dist = 0.95
+        dist = float(os.environ.get('GH_DIST', 0.75))
         cam.location = ctr + dv.normalized() * dist
         cam.rotation_euler = (ctr - cam.location).to_track_quat('-Z', 'Y').to_euler()
+        if name == 'top':
+            cam.rotation_euler = (0, 0, 0)
         sc.render.filepath = os.path.join(OUT, f'ghost_hands-{name}.png')
         bpy.ops.render.render(write_still=True)
         log('preview', sc.render.filepath)

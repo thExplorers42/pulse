@@ -1,0 +1,103 @@
+{
+ "_comment": "Pulse film v3 (recut 02:30): pain first, vision beat. ONE ElevenLabs take, split per line by vo_take_split.py. Key from env only, never written.",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian (ElevenLabs premade: deep, resonant, comforting)",
+ "model": "eleven_v3",
+ "output_format": "mp3_44100_128",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 0.95
+ },
+ "seed": 303,
+ "joiner": "newline",
+ "lines": [
+  [
+   "c01",
+   "A stranger collapses at the next table. And everyone... freezes.",
+   1.2
+  ],
+  [
+   "c02",
+   "Every year in the US, about three hundred and fifty thousand hearts stop outside a hospital. Fewer than half of those people get CPR from someone nearby.",
+   1.0
+  ],
+  [
+   "c03",
+   "Most of us took a course once. Would you remember how fast? Or where your hands go?",
+   0.9
+  ],
+  [
+   "c04",
+   "What if the hands came to you?",
+   0.8
+  ],
+  [
+   "c05",
+   "They show you once.",
+   0.8
+  ],
+  [
+   "c06",
+   "Drift, and they come back.",
+   0.8
+  ],
+  [
+   "c15",
+   "Then the first call. Check... then choose.",
+   0.8
+  ],
+  [
+   "c16",
+   "Get it wrong, and it tells you why. Right where you are.",
+   0.8
+  ],
+  [
+   "c07",
+   "The hands showed you once. Then they let go.",
+   0.8
+  ],
+  [
+   "c08",
+   "Practise the first two minutes here. So your hands already know them.",
+   0.8
+  ],
+  [
+   "c17",
+   "This time, nothing to follow. Just the ring... and your rhythm.",
+   0.8
+  ],
+  [
+   "c09",
+   "Two minutes. Now they're yours.",
+   1.2
+  ],
+  [
+   "c14",
+   "Now picture this everywhere. A train platform. A stadium. A kitchen at midnight. Expert hands for any bystander, anywhere... in the minutes that decide a life.",
+   1.0
+  ],
+  [
+   "c10",
+   "It began as a design brief.",
+   0.6
+  ],
+  [
+   "c11",
+   "CLAD built it through the Lens Studio M C P.",
+   0.6
+  ],
+  [
+   "c12",
+   "The hands and the manikin came from Blender. And LEAF tests the whole drill, start to finish.",
+   0.8
+  ],
+  [
+   "c13",
+   "Pulse. Your hands, guided.",
+   0.3
+  ]
+ ]
+}

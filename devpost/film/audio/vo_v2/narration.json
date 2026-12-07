@@ -1,0 +1,83 @@
+{
+ "_comment": "Pulse (First Response) countdown film, v2. ONE ElevenLabs take, split per line by vo_take_split.py. Key from env only, never written.",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian (ElevenLabs premade: deep, resonant, comforting)",
+ "model": "eleven_v3",
+ "output_format": "mp3_44100_128",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seed": 110,
+ "joiner": "newline",
+ "lines": [
+  [
+   "c01",
+   "A man at the next table collapses. Someone calls for help.",
+   0.8
+  ],
+  [
+   "c02",
+   "Until it arrives, the first two minutes are yours.",
+   0.8
+  ],
+  [
+   "c03",
+   "Maybe you took a course once. Years ago. Do you remember how fast? Or where your hands go?",
+   0.8
+  ],
+  [
+   "c04",
+   "Here, the hands come to you.",
+   0.8
+  ],
+  [
+   "c05",
+   "They show you once.",
+   0.8
+  ],
+  [
+   "c06",
+   "Drift, and they come back.",
+   0.8
+  ],
+  [
+   "c07",
+   "The hands showed you once. Then they let go.",
+   0.8
+  ],
+  [
+   "c08",
+   "Practise the first two minutes here. So your hands already know them.",
+   0.8
+  ],
+  [
+   "c09",
+   "Two minutes. Now they're yours.",
+   1.0
+  ],
+  [
+   "c10",
+   "Pulse began as a plan-lens design brief.",
+   0.6
+  ],
+  [
+   "c11",
+   "CLAD built it through the Lens Studio M C P.",
+   0.6
+  ],
+  [
+   "c12",
+   "The hands and the manikin came from Blender. And LEAF tests the whole drill, start to finish.",
+   0.8
+  ],
+  [
+   "c13",
+   "Pulse. Your hands, guided.",
+   0.3
+  ]
+ ]
+}

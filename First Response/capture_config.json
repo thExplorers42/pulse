@@ -1,9 +1,9 @@
 {
  "schema_version": 1,
  "level": "medium",
- "validation_state": "validated",
- "lens": "First Response",
- "subject": "Stage",
+ "validation_state": "unverified",
+ "lens": "/Users/saurabh/.t3/worktrees/ar-with-specs/specs-first-response-70714d28810cd4e5/First Response",
+ "subject": "Chest Target",
  "skip_reset": true,
  "fps": 3,
  "max_dim": 640,
@@ -13,188 +13,28 @@
  "timeline": [
   {
    "t": 0,
-   "op": "move_camera",
-   "commands": [
-    {
-     "action": "reset"
-    }
-   ],
-   "why": "standing start pose before refresh (stage is placed relative to the camera at Lens start)"
+   "op": "wait",
+   "ms": 25000,
+   "label": "intro",
+   "why": "Scripted intro auto-plays to 'Your hands now' (~25 s)"
   },
   {
-   "t": 400,
-   "op": "editor_code",
-   "code": "const dock = pluginSystem.findInterface(Editor.Dock.IDockManager); const p: any = (dock.panels as any[]).find((x: any) => x.id === \"Snap.Plugin.Gui.PreviewPanel\" && x.title === \"Preview 1\"); if (!p) return { ok: false, reason: \"no Preview 1 panel\" }; p.refresh(); return { ok: true, refreshed: true };",
-   "why": "restart the Lens in Preview 1 so the timed flow starts from boot"
-  },
-  {
-   "t": 1500,
-   "op": "move_camera",
-   "commands": [
-    {
-     "action": "reset"
-    }
-   ],
-   "why": "keep standing pose while placement runs"
-  },
-  {
-   "t": 4500,
-   "op": "move_camera",
-   "commands": [
-    {
-     "action": "reset"
-    },
-    {
-     "action": "setPosition",
-     "target": {
-      "x": 0,
-      "y": -50,
-      "z": 30
-     }
-    },
-    {
-     "action": "rotate",
-     "pitch": -32,
-     "yaw": 0
-    }
-   ],
-   "why": "kneeling-learner viewpoint beside the manikin (dispatch-specified default user pose)"
-  },
-  {
-   "t": 20500,
+   "t": 40000,
    "op": "pinch",
-   "args": {
-    "action": "Batch",
-    "actions": [
-     {
-      "action": "Pinch",
-      "name": "Chest Target",
-      "parentName": "Stage"
-     },
-     {
-      "action": "Wait",
-      "durationMs": 250
-     },
-     {
-      "action": "Pinch",
-      "name": "Chest Target",
-      "parentName": "Stage"
-     },
-     {
-      "action": "Wait",
-      "durationMs": 250
-     },
-     {
-      "action": "Pinch",
-      "name": "Chest Target",
-      "parentName": "Stage"
-     },
-     {
-      "action": "Wait",
-      "durationMs": 250
-     },
-     {
-      "action": "Pinch",
-      "name": "Chest Target",
-      "parentName": "Stage"
-     },
-     {
-      "action": "Wait",
-      "durationMs": 250
-     },
-     {
-      "action": "Pinch",
-      "name": "Chest Target",
-      "parentName": "Stage"
-     },
-     {
-      "action": "Wait",
-      "durationMs": 250
-     },
-     {
-      "action": "Pinch",
-      "name": "Chest Target",
-      "parentName": "Stage"
-     },
-     {
-      "action": "Wait",
-      "durationMs": 250
-     },
-     {
-      "action": "Pinch",
-      "name": "Chest Target",
-      "parentName": "Stage"
-     },
-     {
-      "action": "Wait",
-      "durationMs": 250
-     },
-     {
-      "action": "Pinch",
-      "name": "Chest Target",
-      "parentName": "Stage"
-     },
-     {
-      "action": "Wait",
-      "durationMs": 250
-     },
-     {
-      "action": "Pinch",
-      "name": "Chest Target",
-      "parentName": "Stage"
-     },
-     {
-      "action": "Wait",
-      "durationMs": 250
-     },
-     {
-      "action": "Pinch",
-      "name": "Chest Target",
-      "parentName": "Stage"
-     },
-     {
-      "action": "Wait",
-      "durationMs": 250
-     },
-     {
-      "action": "Pinch",
-      "name": "Chest Target",
-      "parentName": "Stage"
-     },
-     {
-      "action": "Wait",
-      "durationMs": 250
-     },
-     {
-      "action": "Pinch",
-      "name": "Chest Target",
-      "parentName": "Stage"
-     },
-     {
-      "action": "Wait",
-      "durationMs": 250
-     },
-     {
-      "action": "Pinch",
-      "name": "Chest Target",
-      "parentName": "Stage"
-     }
-    ],
-    "timeoutMs": 60000
-   },
-   "why": "practice phase starts ~18.5 s after start; 13 pinches on Chest Target through the Lens's own input path"
+   "label": "compressions",
+   "why": "8 pinches on Chest Target (name) ~2.3 s apart"
   },
   {
-   "t": 27000,
-   "op": "editor_code",
-   "code": "const dock = pluginSystem.findInterface(Editor.Dock.IDockManager); const p: any = (dock.panels as any[]).find((x: any) => x.id === \"Snap.Plugin.Gui.PreviewPanel\" && x.title === \"Preview 1\"); if (!p) return { ok: false, reason: \"no Preview 1 panel\" }; const img = await p.screenshot(); img.save(new Editor.Path(\"/Users/saurabh/.t3/worktrees/ar-with-specs/specs-first-response-70714d28810cd4e5/First Response/eval_frames/20261208-medium-01/overview_raw.png\")); return { ok: true, path: \"/Users/saurabh/.t3/worktrees/ar-with-specs/specs-first-response-70714d28810cd4e5/First Response/eval_frames/20261208-medium-01/overview_raw.png\" };",
-   "why": "the single overview capture: Preview 1 panel screenshot at the kneeling pose (driver shot op would reframe the camera / use a synthetic runtime view)"
+   "t": 56000,
+   "op": "shot",
+   "label": "overview",
+   "why": "Practice state from kneel viewpoint"
   }
  ],
- "notes": "Lens auto-starts on refresh: arrival ~0.8 s, title card ~1.4 s, instructor greeting ~4.6 s, ghost-hand demo ~9.6-18 s, then compression practice waiting for pinches on 'Chest Target'. Plan refreshes Preview 1 at the standing pose, kneels at t=4.5 s, pinches the chest 13 times once practice is live, then takes ONE panel screenshot of the practice state. No reset action (the reset-preview-environment action writes the scene camera transform, which this read-only evaluation forbids). Capture is via editor_code LensPreview.screenshot() rather than a 'shot' op because the driver's shot routes to a synthetic runtime view (M2) or reframes the camera (M1); the screenshot is downsampled to 640 px afterwards. Triage drill and finale summary are NOT reached by this plan (medium: one overview capture of the main payoff). Attempt 2 (first run left the camera at the reset position: setPosition with top-level x,y,z plus target was not applied); setPosition now uses the target form used by the project's own kneel helper.",
+ "notes": "Pre-timeline environment setup mandated by caller: camera reset, preview refresh, 2 s wait, tools/kneel.sh (pos 0,-50,30, pitch -32). Executed by hand through tools/lsmcp.py (Lens Studio MCP tools restricted to the project's own client), not capture_driver.py.",
  "limitations": [
-  "Triage drill and finale summary not driven or captured at medium level",
-  "Single still: no motion, metronome pulse or ghost-hand fade timing can be judged",
-  "Audio (TTS lines, metronome ticks) not audible to the evaluator"
+  "Plan not validated: the resulting shot showed no Lens content.",
+  "Pinch rate limited by tool latency to ~26/min, below the 100-120 band.",
+  "Kneel camera move is an environment precondition, outside the medium timeline."
  ]
 }

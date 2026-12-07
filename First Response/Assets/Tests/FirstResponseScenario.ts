@@ -228,7 +228,7 @@ export class FirstResponseScenario extends Scenario {
     let refaded = false;
     while (fr.count < ROUND && fr.phase === "practice") {
       await pinch(FAST_MS);
-      if (fr.phase === "practice" && fr.count >= 20 && fr.streak >= 5 && fr.ghostAlpha < 0.1) refaded = true;
+      if (fr.phase === "practice" && fr.count >= 20 && fr.streak >= 3 && fr.ghostAlpha < 0.1) refaded = true; // re-lock after a drift needs 3 in band
     }
     expect(fr.count, "full round counted").toBe(ROUND);
     expect(refaded, "ghost faded again after returning to band").toBeTruthy();

@@ -1,0 +1,66 @@
+01:32:26.168 [  0.000s]RUNS: first_response_drill with args: []
+01:32:26.623 C1 start, phase = boot
+01:32:27.319 C1 phase left boot at 0.70 s -> arrive
+01:32:27.643 C1 PASS arrival: stage scale 0.995 at 1.03 s
+01:32:36.550 C2 demo at 9.94 s
+01:32:36.980 C2 ghost alpha 0.37, Ink Circle on
+01:32:45.101 C2 PASS signature: 'Your hands now' at 18.47 s
+01:32:45.104 C5 badge: caption 'Your hands now. Pinch the chest in time with the ring.'
+01:32:49.273 C3 count 8, rate 110/min, measured interval 543 ms
+01:32:49.280 C3 PASS coaching: 'Good rhythm · locked', 7 readout texts checked for depth claims
+01:32:49.283 C4 locked: streak 5, ghostAlpha 0.065 at count 8
+01:32:55.345 C4 slow: count 16, rate 60/min, measured interval 996 ms
+01:32:55.347 C4 PASS adaptive ghost: returned to 0.55 after slowing
+01:32:55.349 C5 PASS instructor: label, caption and arms ink (seen yes)
+01:32:56.766 pinch scheduler behind by 49 ms (trigger slower than spacing); resyncing
+01:32:58.987 pinch scheduler behind by 40 ms (trigger slower than spacing); resyncing
+01:33:03.121 C4 ghost faded again back in band: true; best streak 11, in band 20
+01:33:08.676 C6 case 1 wrong choice explained: 'Not breathing normally: call, then start CPR.'
+01:33:15.068 C6 case 2: 'Responds?  NO' / 'Breathing normally?  YES'
+01:33:21.407 C6 case 3: 'Responds?  YES · talks' / 'Breathing normally?  YES'
+01:33:24.917 C6 PASS triage: first-try 2 / 3
+01:33:24.922 C7 summary: 'Average 103 / min · 69% in 100–120' | 'Best in-band streak  11' | 'Triage  2 / 3 first try'
+01:33:25.195 C7 PASS summary and Try again; scenario total 58.6 s
+01:33:25.199 [ 59.031s]PASSED: first_response_drill
+01:33:27.675 [  0.001s]RUNS: first_response_drill with args: []
+01:33:28.032 C1 start, phase = boot
+01:33:28.979 C1 phase left boot at 0.95 s -> arrive
+01:33:29.287 C1 PASS arrival: stage scale 1.026 at 1.26 s
+01:33:38.152 C2 demo at 10.12 s
+01:33:38.549 C2 ghost alpha 0.31, Ink Circle on
+01:33:46.818 C2 PASS signature: 'Your hands now' at 18.79 s
+01:33:46.822 C5 badge: caption 'Your hands now. Pinch the chest in time with the ring.'
+01:33:50.886 C3 count 8, rate 110/min, measured interval 544 ms
+01:33:50.893 C3 PASS coaching: 'Good rhythm · locked', 7 readout texts checked for depth claims
+01:33:50.896 C4 locked: streak 7, ghostAlpha 0.012 at count 8
+01:33:57.097 C4 slow: count 16, rate 61/min, measured interval 1000 ms
+01:33:57.099 C4 PASS adaptive ghost: returned to 0.55 after slowing
+01:33:57.101 C5 PASS instructor: label, caption and arms ink (seen yes)
+01:34:04.706 C4 ghost faded again back in band: true; best streak 11, in band 22
+01:34:09.927 C6 case 1 wrong choice explained: 'Not breathing normally: call, then start CPR.'
+01:34:16.269 C6 case 2: 'Responds?  NO' / 'Breathing normally?  YES'
+01:34:22.496 C6 case 3: 'Responds?  YES · talks' / 'Breathing normally?  YES'
+01:34:25.952 C6 PASS triage: first-try 2 / 3
+01:34:26.028 C7 summary: 'Average 102 / min · 76% in 100–120' | 'Best in-band streak  11' | 'Triage  2 / 3 first try'
+01:34:26.298 C7 PASS summary and Try again; scenario total 58.3 s
+01:34:26.302 [ 58.629s]PASSED: first_response_drill
+01:34:29.154 [  0.001s]RUNS: first_response_drill with args: []
+01:34:29.623 C1 start, phase = boot
+01:34:30.198 C1 phase left boot at 0.59 s -> arrive
+01:34:30.201 C1 PASS arrival: stage scale 1.000 at 0.59 s
+01:34:39.547 C2 demo at 9.94 s
+01:34:39.967 C2 ghost alpha 0.35, Ink Circle on
+01:34:48.099 C2 PASS signature: 'Your hands now' at 18.48 s
+01:34:48.102 C5 badge: caption 'Your hands now. Pinch the chest in time with the ring.'
+01:34:50.890 pinch scheduler behind by 82 ms (trigger slower than spacing); resyncing
+01:34:52.389 C3 count 8, rate 108/min, measured interval 566 ms
+01:34:52.403 C3 PASS coaching: 'Good rhythm · locked', 7 readout texts checked for depth claims
+01:34:52.405 C4 locked: streak 5, ghostAlpha 0.065 at count 8
+01:34:53.632 pinch scheduler behind by 561 ms (trigger slower than spacing); resyncing
+01:34:54.390 pinch scheduler behind by 214 ms (trigger slower than spacing); resyncing
+01:34:59.289 C4 slow: count 16, rate 60/min, measured interval 1002 ms
+01:34:59.291 C4 PASS adaptive ghost: returned to 0.55 after slowing
+01:34:59.292 C5 PASS instructor: label, caption and arms ink (seen yes)
+01:35:03.209 pinch scheduler behind by 457 ms (trigger slower than spacing); resyncing
+01:35:06.615 pinch scheduler behind by 133 ms (trigger slower than spacing); resyncing
+01:35:07.637 [ 38.487s]FAILED: first_response_drill - AssertionError: ghost faded again after returning to band Expected: "to be a truthy value (anything but false, 0, "", null, undefined, or NaN)" - Received: "false"

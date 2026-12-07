@@ -33,11 +33,13 @@
     assumedEyeHeight: false
     chestHeight: false
     font: false
+    ghostHandsPrefab: false
     guideMaterial: false
     iconMaterial: false
     instructorIcon: false
     leftHandMesh: false
     leftHandRig: false
+    manikin: false
     rightHandMesh: false
     rightHandRig: false
     sounds: false
@@ -63,6 +65,8 @@
       rightHandMesh: !<reference.ObjectPrefab> 00000000-0000-0000-0000-000000000000
       leftHandRig: !<reference.ObjectPrefab> 00000000-0000-0000-0000-000000000000
       leftHandMesh: !<reference.ObjectPrefab> 00000000-0000-0000-0000-000000000000
+      ghostHandsPrefab: !<reference.ObjectPrefab> 00000000-0000-0000-0000-000000000000
+      manikin: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       sounds: !<reference.AudioTrackAsset[]>
         []
       chestHeight: !<float> 22.000000
@@ -83,6 +87,8 @@
     - // @input Asset.ObjectPrefab rightHandMesh
     - // @input Asset.ObjectPrefab leftHandRig
     - // @input Asset.ObjectPrefab leftHandMesh
+    - // @input Asset.ObjectPrefab ghostHandsPrefab
+    - // @input SceneObject manikin
     - "// @input Asset.AudioTrackAsset[] sounds = {}"
     - // @input float chestHeight = 22
     - // @input float stageDistance = 85

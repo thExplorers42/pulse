@@ -1,0 +1,67 @@
+1
+00:00:00,600 --> 00:00:05,850
+A stranger collapses at the next table. And everyone... freezes.
+
+2
+00:00:06,850 --> 00:00:17,030
+Every year in the US, about three hundred and fifty thousand hearts stop outside a hospital. Fewer than half of those people get CPR from someone nearby.
+
+3
+00:00:17,380 --> 00:00:23,365
+Most of us took a course once. Would you remember how fast? Or where your hands go?
+
+4
+00:00:23,520 --> 00:00:26,145
+What if the hands came to you?
+
+5
+00:00:32,909 --> 00:00:34,574
+They show you once.
+
+6
+00:00:50,067 --> 00:00:52,502
+Drift, and they come back.
+
+7
+00:00:55,157 --> 00:00:58,597
+Then the first call. Check... then choose.
+
+8
+00:01:10,487 --> 00:01:14,087
+Get it wrong, and it tells you why. Right where you are.
+
+9
+00:01:39,942 --> 00:01:43,092
+The hands showed you once. Then they let go.
+
+10
+00:01:46,342 --> 00:01:51,072
+Practise the first two minutes here. So your hands already know them.
+
+11
+00:01:51,472 --> 00:01:56,427
+This time, nothing to follow. Just the ring... and your rhythm.
+
+12
+00:02:03,295 --> 00:02:05,750
+Two minutes. Now they're yours.
+
+13
+00:02:09,500 --> 00:02:20,285
+Now picture this everywhere. A train platform. A stadium. A kitchen at midnight. Expert hands for any bystander, anywhere... in the minutes that decide a life.
+
+14
+00:02:24,900 --> 00:02:26,600
+It began as a design brief.
+
+15
+00:02:28,300 --> 00:02:31,505
+CLAD built it through the Lens Studio M C P.
+
+16
+00:02:32,300 --> 00:02:38,730
+The hands and the manikin came from Blender. And LEAF tests the whole drill, start to finish.
+
+17
+00:02:39,500 --> 00:02:41,970
+Pulse. Your hands, guided.
